@@ -1,0 +1,207 @@
+"use client";
+
+import Link from "next/link";
+import Image from "next/image";
+import { BRAND_LOGO } from "@/components/layout/brand-logo";
+import { usePathname } from "next/navigation";
+import {
+  Activity,
+  BookOpen,
+  Briefcase,
+  CircleHelp,
+  Factory,
+  FileText,
+  Images,
+  LayoutDashboard,
+  LogOut,
+  Package,
+  PanelsTopLeft,
+  UsersRound,
+  type LucideIcon,
+} from "lucide-react";
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarGroupContent,
+  SidebarGroupLabel,
+  SidebarHeader,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarRail,
+} from "@/components/ui/sidebar";
+import { logout } from "@/actions/auth";
+import { adminInitials, roleLabel } from "@/lib/admin";
+import type { AuthUser } from "@/lib/types";
+
+type NavItem = {
+  title: string;
+  url: string;
+  icon: LucideIcon;
+  superAdminOnly?: boolean;
+};
+
+const DASHBOARD: NavItem = {
+  title: "Dashboard",
+  url: "/admin",
+  icon: LayoutDashboard,
+};
+
+const SECTIONS: { label: string; items: NavItem[] }[] = [
+  {
+    label: "Content",
+    items: [
+      { title: "Articles", url: "/admin/articles", icon: FileText },
+      { title: "Pages", url: "/admin/pages", icon: PanelsTopLeft },
+      { title: "Services", url: "/admin/services", icon: Briefcase },
+      { title: "Industries", url: "/admin/industries", icon: Factory },
+      { title: "FAQs", url: "/admin/faqs", icon: CircleHelp },
+    ],
+  },
+  {
+    label: "Library",
+    items: [{ title: "Media", url: "/admin/media", icon: Images }],
+  },
+  {
+    label: "Administration",
+    items: [
+      { title: "Activity", url: "/admin/activity", icon: Activity },
+      { title: "Users", url: "/admin/admins", icon: UsersRound, superAdminOnly: true },
+      { title: "Products", url: "/admin/products", icon: Package, superAdminOnly: true },
+    ],
+  },
+  {
+    label: "Bantuan",
+    items: [{ title: "Panduan", url: "/admin/panduan", icon: BookOpen }],
+  },
+];
+
+/** Shared nav item look: 36px rows, muted icon, accent bar + tinted bg when active. */
+const ITEM_CLASS =
+  "relative h-9 gap-2.5 rounded-lg px-2.5 text-[13px] font-medium text-sidebar-foreground/80 transition-colors hover:bg-white/10 hover:text-white data-active:bg-white/[0.13] data-active:font-semibold data-active:text-white data-active:shadow-[inset_2px_0_0_0_var(--sidebar-primary)] [&>svg]:size-4 [&>svg]:opacity-70 data-active:[&>svg]:text-[var(--sidebar-primary)] data-active:[&>svg]:opacity-100";
+
+function NavLink({ item, pathname }: { item: NavItem; pathname: string }) {
+  const active =
+    item.url === "/admin" ? pathname === "/admin" : pathname.startsWith(item.url);
+  return (
+    <SidebarMenuItem>
+      <SidebarMenuButton
+        asChild
+        isActive={active}
+        tooltip={item.title}
+        className={ITEM_CLASS}
+      >
+        <Link href={item.url} aria-current={active ? "page" : undefined}>
+          <item.icon aria-hidden />
+          <span>{item.title}</span>
+        </Link>
+      </SidebarMenuButton>
+    </SidebarMenuItem>
+  );
+}
+
+export function AppSidebar({ user }: { user: AuthUser }) {
+  const pathname = usePathname() ?? "";
+  const isSuperAdmin = user.role === "SUPER_ADMIN";
+  const displayName = user.name?.trim() || user.email.split("@")[0];
+
+  const sections = SECTIONS.map((section) => ({
+    ...section,
+    items: section.items.filter((item) => !item.superAdminOnly || isSuperAdmin),
+  })).filter((section) => section.items.length > 0);
+
+  return (
+    <Sidebar collapsible="icon" className="border-sidebar-border/70">
+      <SidebarHeader className="p-3 pb-1 group-data-[collapsible=icon]:p-2">
+        <div className="flex items-center justify-between gap-2 group-data-[collapsible=icon]:justify-center">
+          <Link
+            href="/admin"
+            aria-label="Admin dashboard"
+            title="Admin dashboard"
+            className="flex items-center rounded-xl bg-white px-2.5 py-1.5 shadow-[0_2px_10px_rgba(0,0,0,0.18)] group-data-[collapsible=icon]:size-9 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0 group-data-[collapsible=icon]:py-0"
+          >
+            <Image
+              src={BRAND_LOGO.horizontal}
+              alt="Sigma Manpower"
+              width={1100}
+              height={404}
+              className="h-8 w-auto group-data-[collapsible=icon]:hidden"
+            />
+            <Image
+              src={BRAND_LOGO.emblem}
+              alt=""
+              aria-hidden
+              width={344}
+              height={246}
+              className="hidden h-5 w-auto group-data-[collapsible=icon]:block"
+            />
+          </Link>
+          <span className="rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-sidebar-foreground/90 ring-1 ring-white/15 group-data-[collapsible=icon]:hidden">
+            Admin
+          </span>
+        </div>
+      </SidebarHeader>
+
+      <SidebarContent className="gap-0">
+        <SidebarGroup className="p-2 pb-1 pt-2">
+          <SidebarGroupContent>
+            <SidebarMenu>
+              <NavLink item={DASHBOARD} pathname={pathname} />
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+
+        {sections.map((section) => (
+          <SidebarGroup key={section.label} className="p-2 pt-1">
+            <SidebarGroupLabel className="h-7 px-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-sidebar-foreground/50">
+              {section.label}
+            </SidebarGroupLabel>
+            <SidebarGroupContent>
+              <SidebarMenu>
+                {section.items.map((item) => (
+                  <NavLink key={item.url} item={item} pathname={pathname} />
+                ))}
+              </SidebarMenu>
+            </SidebarGroupContent>
+          </SidebarGroup>
+        ))}
+      </SidebarContent>
+
+      <SidebarFooter className="border-t border-white/[0.08] p-3 group-data-[collapsible=icon]:p-2">
+        <div className="rounded-xl bg-white/[0.05] p-2.5 ring-1 ring-white/[0.08] group-data-[collapsible=icon]:bg-transparent group-data-[collapsible=icon]:p-0 group-data-[collapsible=icon]:ring-0">
+          <div className="flex items-center gap-2.5 group-data-[collapsible=icon]:justify-center">
+            <span
+              title={displayName}
+              className="font-heading grid size-9 shrink-0 place-items-center rounded-full bg-sidebar-primary text-xs font-semibold text-sidebar-primary-foreground group-data-[collapsible=icon]:size-8"
+            >
+              {adminInitials(user)}
+            </span>
+            <div className="min-w-0 leading-tight group-data-[collapsible=icon]:hidden">
+              <div className="truncate text-[13px] font-semibold text-white">
+                {displayName}
+              </div>
+              <div className="mt-0.5 truncate text-[10px] font-medium uppercase tracking-[0.1em] text-sidebar-foreground/60">
+                {roleLabel(user.role)}
+                {user.product ? ` · ${user.product.code}` : ""}
+              </div>
+            </div>
+          </div>
+          <form action={logout} className="mt-2.5 group-data-[collapsible=icon]:mt-2">
+            <button
+              type="submit"
+              aria-label="Sign out"
+              title="Sign out"
+              className="flex h-8 w-full items-center justify-center gap-2 rounded-lg border border-white/10 bg-white/[0.04] text-xs font-medium text-sidebar-foreground/85 transition-colors hover:bg-white/10 hover:text-white group-data-[collapsible=icon]:size-8 group-data-[collapsible=icon]:border-0 group-data-[collapsible=icon]:bg-transparent group-data-[collapsible=icon]:hover:bg-white/10"
+            >
+              <LogOut aria-hidden className="size-3.5" />
+              <span className="group-data-[collapsible=icon]:sr-only">Sign out</span>
+            </button>
+          </form>
+        </div>
+      </SidebarFooter>
+      <SidebarRail />
+    </Sidebar>
+  );
+}

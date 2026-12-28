@@ -1,0 +1,340 @@
+{
+  "meta": {
+    "title": "Sigma Talenta Manpower — Workforce and Business Process Outsourcing",
+    "description": "Project and seasonal manpower, recruitment process outsourcing, employer of record, and business process outsourcing — supervised teams and managed workflow from Sigma Manpower."
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "services": "Services",
+    "industries": "Industries",
+    "articles": "Articles",
+    "faqs": "FAQs",
+    "contact": "Contact",
+    "cta": "Talk to our team",
+    "toggleMenu": "Toggle menu",
+    "language": "Language",
+    "logoAria": "Sigma Manpower home",
+    "primary": "Primary"
+  },
+  "a11y": {
+    "skipToContent": "Skip to content",
+    "toggleTheme": "Toggle light / dark mode"
+  },
+  "common": {
+    "contactUs": "Talk to our team",
+    "viewServices": "See our services",
+    "viewDetail": "View detail",
+    "readArticle": "Read article",
+    "allArticles": "All articles",
+    "backToHome": "Back to home",
+    "retry": "Try again",
+    "breadcrumb": "Breadcrumb",
+    "pagination": "Pagination",
+    "previous": "Previous",
+    "next": "Next",
+    "pageOf": "Page {page} of {total}",
+    "copyLink": "Copy link",
+    "copied": "Copied",
+    "email": "Email",
+    "call": "Call",
+    "contactTitle": "Contact",
+    "unavailableTitle": "Content is unavailable right now",
+    "unavailableDescription": "The content could not be loaded. Please try again in a moment.",
+    "emptyDefaultTitle": "Nothing published yet",
+    "emptyDefaultDescription": "This section is being updated. Contact us for current information."
+  },
+  "footer": {
+    "description": "Workforce and business process outsourcing: project and seasonal teams, RPO, employer of record, and managed business processes.",
+    "explore": "Explore",
+    "services": "Services",
+    "contact": "Contact",
+    "rights": "All rights reserved.",
+    "privacy": "Privacy Policy"
+  },
+  "home": {
+    "heroTitle": "Teams that run your operations — and the processes behind them.",
+    "heroLead": "We place project and seasonal teams, recruit permanent staff, employ people on your behalf, and run business processes with supervised teams — so the work keeps moving, not just the headcount.",
+    "heroCtaPrimary": "Talk to our team",
+    "heroCtaSecondary": "See our services",
+    "boardTitle": "How we engage",
+    "boardEngagement": "Engagement",
+    "boardType": "Type",
+    "boardFlowLabel": "Engagement flow",
+    "boardSteps": ["Scope", "Team", "Run", "Report"],
+    "bpoChips": ["Workflow", "Ownership", "Review"],
+    "models": [
+      {
+        "title": "Project / Seasonal Manpower Outsourcing",
+        "tag": "Project",
+        "summary": "Teams placed for a defined project or season, with contracts and supervision handled."
+      },
+      {
+        "title": "Recruitment Process Outsourcing (RPO)",
+        "tag": "Permanent",
+        "summary": "Recruitment run end to end by our team, from sourcing to placement."
+      },
+      {
+        "title": "Employer of Record (EOR)",
+        "tag": "Compliance",
+        "summary": "We employ people on paper — contracts, payroll, and compliance — while you direct the work."
+      },
+      {
+        "title": "Business Process Outsourcing (BPO)",
+        "tag": "Process",
+        "summary": "Processes run by our supervised team under agreed workflows and quality review."
+      }
+    ],
+    "modelsTitle": "Choose the model that fits the work",
+    "modelsLead": "Placement and process outsourcing run on the same operating discipline: define the scope, select the team, set the SOP, run and review.",
+    "modelTypes": {
+      "project": "Project",
+      "permanent": "Permanent",
+      "compliance": "Compliance",
+      "process": "Process"
+    },
+    "bpoLane": "Scope · Team · Review",
+    "processTitle": "How we run the work",
+    "processLead": "The same four steps apply to a placed team and to an outsourced process.",
+    "steps": [
+      {
+        "title": "Understand the need and the process",
+        "body": "We map the scope, roles, shifts, hand-offs, and the process the team sits in."
+      },
+      {
+        "title": "Select and screen the team",
+        "body": "We source, assess, and shortlist people against the role and the work."
+      },
+      {
+        "title": "Onboard and set the SOP",
+        "body": "Contracts, induction, workflow, and supervision lines are put in place."
+      },
+      {
+        "title": "Operate and review",
+        "body": "We run the team or process, check quality, and adjust what needs it."
+      }
+    ],
+    "sectorsTitle": "Sectors, roles, and processes",
+    "sectorsLead": "Where our teams work, and the processes we run.",
+    "rolesLabel": "Roles we place",
+    "roles": [
+      "Production operator",
+      "Warehouse associate",
+      "Admin support",
+      "Technician",
+      "Driver",
+      "Field supervisor"
+    ],
+    "processesLabel": "Processes we run",
+    "processes": [
+      "Customer operations",
+      "Data & document processing",
+      "Back-office administration",
+      "Recruitment coordination",
+      "Field operations"
+    ],
+    "clientsTitle": "Clients we work with",
+    "articlesTitle": "Articles",
+    "articlesLead": "Notes on workforce, process, and operations.",
+    "articlesAll": "All articles",
+    "faqTitle": "Questions, answered",
+    "faqLead": "Short answers on scope, contracts, and how we work.",
+    "faqAll": "All FAQs",
+    "ctaTitle": "Tell us the scope. We will map the team and the process.",
+    "ctaLead": "Share the roles, volume, or process you need to run. We will reply with a scope and the next step.",
+    "ctaButton": "Talk to our team"
+  },
+  "about": {
+    "metaTitle": "About",
+    "metaDescription": "Sigma Manpower places project and seasonal teams, recruits permanent staff, employs people on your behalf, and runs business processes for companies in Indonesia.",
+    "title": "A workforce partner that also runs the work",
+    "lead": "Sigma Manpower is the workforce and business process outsourcing brand of Sigma Talenta Group.",
+    "body": [
+      "We place project and seasonal teams, recruit permanent staff through RPO, employ people on your behalf through EOR, and run business processes with supervised teams.",
+      "Every engagement starts with the work itself: the roles, the shifts, the hand-offs, and the process the team sits in. That is how a placed team becomes a working operation — not just a list of names.",
+      "Sigma Manpower is one of three specialist brands under Sigma Talenta Group. Our focus is the four engagement models on this site: project and seasonal manpower, RPO, EOR, and BPO."
+    ],
+    "principlesTitle": "How we work",
+    "principles": [
+      {
+        "title": "Scope before headcount",
+        "body": "We define the roles, shifts, and output before proposing a team."
+      },
+      {
+        "title": "Supervision built in",
+        "body": "Every team has a supervision line; every process has an owner and a review."
+      },
+      {
+        "title": "Contracts and compliance handled",
+        "body": "Employment contracts, payroll administration, and industrial relations sit with us."
+      },
+      {
+        "title": "Process, not just placement",
+        "body": "For BPO engagements we document the workflow, run it, and review quality."
+      }
+    ],
+    "teamTitle": "Team",
+    "teamLead": "The people who scope, supervise, and run engagements.",
+    "ctaTitle": "Need a team — or a process run?",
+    "ctaLead": "Tell us what the work needs to produce. We will map the team and the process.",
+    "ctaButton": "Talk to our team"
+  },
+  "services": {
+    "metaTitle": "Services",
+    "metaDescription": "Project and seasonal manpower, recruitment process outsourcing, employer of record, and business process outsourcing from Sigma Manpower.",
+    "title": "Services",
+    "lead": "Four engagement models, one operating discipline.",
+    "emptyTitle": "No services published yet",
+    "emptyDescription": "The service catalogue is being updated. Contact us for current scope.",
+    "detail": {
+      "overviewTitle": "Overview",
+      "howWeRunTitle": "How we run this engagement",
+      "otherTitle": "Other services",
+      "otherLink": "All services",
+      "ctaTitle": "Discuss this engagement",
+      "ctaLead": "Tell us the scope, roles, or process you need to run.",
+      "ctaButton": "Talk to our team",
+      "fallbackSummary": "Engagement details are being updated. Contact us for the current scope."
+    }
+  },
+  "industries": {
+    "metaTitle": "Industries",
+    "metaDescription": "Sectors where Sigma Manpower places teams and runs business processes.",
+    "title": "Industries",
+    "lead": "Sectors where we place teams and run processes.",
+    "emptyTitle": "No industries published yet",
+    "emptyDescription": "Sector details are being updated. Contact us for current experience.",
+    "detail": {
+      "otherTitle": "Other industries",
+      "otherLink": "All industries",
+      "ctaTitle": "Workforce and process for this sector",
+      "ctaLead": "Tell us the roles, shifts, or process you need to run.",
+      "ctaButton": "Talk to our team",
+      "fallbackDescription": "Sector details are being updated. Contact us for current experience."
+    }
+  },
+  "articles": {
+    "metaTitle": "Articles",
+    "metaDescription": "Notes on workforce, process, and operations from Sigma Manpower.",
+    "title": "Articles",
+    "lead": "Notes on workforce, process, and operations.",
+    "emptyTitle": "No articles yet",
+    "emptyDescription": "We publish notes on workforce and process operations here. Check back soon.",
+    "readingTime": "{minutes} min read",
+    "published": "Published",
+    "shareLabel": "Share",
+    "backToList": "All articles",
+    "relatedCtaTitle": "Talk about your scope",
+    "relatedCtaLead": "Tell us the roles or process you need to run."
+  },
+  "faqs": {
+    "metaTitle": "FAQs",
+    "metaDescription": "Common questions about Sigma Manpower's workforce and business process outsourcing services.",
+    "title": "FAQs",
+    "lead": "Short answers on scope, contracts, and how we work.",
+    "emptyTitle": "No FAQs yet",
+    "emptyDescription": "Questions and answers are being updated. Contact us for details.",
+    "ctaTitle": "Still have a question?",
+    "ctaLead": "Send it to our team and we will answer it directly.",
+    "ctaButton": "Talk to our team"
+  },
+  "contact": {
+    "metaTitle": "Contact",
+    "metaDescription": "Talk to Sigma Manpower about project teams, RPO, employer of record, or business process outsourcing.",
+    "title": "Talk to our team",
+    "lead": "Share the roles, volume, or process you need to run. We reply with a scope and the next step.",
+    "channelsTitle": "Direct contact",
+    "formTitle": "Send an enquiry",
+    "formLead": "For companies and teams. Fields marked * are required.",
+    "form": {
+      "name": "Full name",
+      "company": "Company",
+      "email": "Work email",
+      "whatsapp": "WhatsApp number",
+      "interest": "What do you need?",
+      "message": "Scope or message",
+      "messagePlaceholder": "Roles, volume, location, start date, or the process you need to run.",
+      "submit": "Send enquiry",
+      "sending": "Sending…",
+      "successTitle": "Enquiry received",
+      "successLead": "Our team will review the scope and reply by email or WhatsApp.",
+      "sendAnother": "Send another enquiry",
+      "errors": {
+        "validation": "Check the required fields and try again.",
+        "rate": "Too many submissions from this connection. Please try again in a few minutes.",
+        "generic": "The enquiry could not be sent. Please try again or email us.",
+        "unavailable": "The form is unavailable right now. Email us at solutions@sigma-talenta.com."
+      }
+    },
+    "interestOptions": {
+      "project": "Project / Seasonal Manpower Outsourcing",
+      "rpo": "Recruitment Process Outsourcing (RPO)",
+      "eor": "Employer of Record (EOR)",
+      "bpo": "Business Process Outsourcing (BPO)",
+      "general": "Not sure yet"
+    }
+  },
+  "privacy": {
+    "metaTitle": "Privacy Policy",
+    "title": "Privacy Policy",
+    "updatedLabel": "Last updated",
+    "updated": "December 2026",
+    "intro": "This policy explains how Sigma Manpower handles the information you send through this website.",
+    "sections": [
+      {
+        "heading": "What we collect",
+        "paragraphs": [
+          "When you submit a form on this site, we collect the details you provide: name, email address, WhatsApp number, company, service of interest, and your message.",
+          "Our servers may record basic request data such as IP address and browser user agent for security and rate limiting."
+        ]
+      },
+      {
+        "heading": "How we use it",
+        "paragraphs": [
+          "We use enquiry data to respond to your request, prepare a scope, and manage the working relationship.",
+          "Lead records are stored in the Sigma Talenta Group lead system and reviewed by the Manpower team."
+        ]
+      },
+      {
+        "heading": "Sharing",
+        "paragraphs": [
+          "We do not sell contact data. Access is limited to Sigma Talenta Group staff who handle enquiries and to service providers that host the website, API, and database."
+        ]
+      },
+      {
+        "heading": "Retention",
+        "paragraphs": [
+          "Enquiry records are kept for as long as needed to follow up and maintain business records. You can ask us to remove an enquiry by emailing solutions@sigma-talenta.com."
+        ]
+      },
+      {
+        "heading": "Cookies and preferences",
+        "paragraphs": [
+          "The site stores your theme preference and language choice in your browser to render the site. These are not advertising profiles."
+        ]
+      },
+      {
+        "heading": "Contact",
+        "paragraphs": [
+          "For privacy questions or data requests, email solutions@sigma-talenta.com or call 0817-7080-9009."
+        ]
+      }
+    ]
+  },
+  "notFound": {
+    "metaTitle": "Page not found",
+    "code": "404",
+    "title": "This page is not on the board.",
+    "lead": "The address may have changed, or the page was never published. Use the links below to get back to the work.",
+    "pathLabel": "Requested path",
+    "quickTitle": "Where to next",
+    "links": [
+      { "label": "Home", "href": "/" },
+      { "label": "Services", "href": "/services" },
+      { "label": "Articles", "href": "/articles" },
+      { "label": "Contact", "href": "/contact" }
+    ],
+    "servicesTitle": "Engagement models",
+    "backHome": "Back to home"
+  }
+}

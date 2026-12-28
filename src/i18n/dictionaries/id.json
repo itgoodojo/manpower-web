@@ -1,0 +1,340 @@
+{
+  "meta": {
+    "title": "Sigma Talenta Manpower — Tenaga Kerja dan Business Process Outsourcing",
+    "description": "Penempatan tim proyek dan musiman, recruitment process outsourcing, employer of record, dan business process outsourcing — tim yang kami supervisi dan alur kerja yang kami jalankan."
+  },
+  "nav": {
+    "home": "Beranda",
+    "about": "Tentang",
+    "services": "Layanan",
+    "industries": "Industri",
+    "articles": "Artikel",
+    "faqs": "FAQ",
+    "contact": "Kontak",
+    "cta": "Hubungi tim kami",
+    "toggleMenu": "Buka / tutup menu",
+    "language": "Bahasa",
+    "logoAria": "Beranda Sigma Manpower",
+    "primary": "Utama"
+  },
+  "a11y": {
+    "skipToContent": "Lewati ke konten",
+    "toggleTheme": "Ganti mode terang / gelap"
+  },
+  "common": {
+    "contactUs": "Hubungi tim kami",
+    "viewServices": "Lihat layanan",
+    "viewDetail": "Lihat detail",
+    "readArticle": "Baca artikel",
+    "allArticles": "Semua artikel",
+    "backToHome": "Kembali ke beranda",
+    "retry": "Coba lagi",
+    "breadcrumb": "Remah navigasi",
+    "pagination": "Navigasi halaman",
+    "previous": "Sebelumnya",
+    "next": "Berikutnya",
+    "pageOf": "Halaman {page} dari {total}",
+    "copyLink": "Salin tautan",
+    "copied": "Tersalin",
+    "email": "Email",
+    "call": "Telepon",
+    "contactTitle": "Kontak",
+    "unavailableTitle": "Konten belum bisa dimuat",
+    "unavailableDescription": "Konten gagal dimuat. Coba lagi beberapa saat lagi.",
+    "emptyDefaultTitle": "Belum ada yang dipublikasikan",
+    "emptyDefaultDescription": "Bagian ini sedang diperbarui. Hubungi kami untuk informasi terbaru."
+  },
+  "footer": {
+    "description": "Solusi tenaga kerja dan business process outsourcing: tim proyek dan musiman, RPO, employer of record, dan proses bisnis yang dikelola.",
+    "explore": "Jelajahi",
+    "services": "Layanan",
+    "contact": "Kontak",
+    "rights": "Seluruh hak dilindungi.",
+    "privacy": "Kebijakan Privasi"
+  },
+  "home": {
+    "heroTitle": "Tim yang menjalankan operasi Anda — beserta proses di belakangnya.",
+    "heroLead": "Kami menempatkan tim proyek dan musiman, merekrut staf tetap, mempekerjakan orang atas nama Anda, dan menjalankan proses bisnis dengan tim yang kami supervisi — agar pekerjaan tetap berjalan, bukan hanya jumlah orangnya.",
+    "heroCtaPrimary": "Hubungi tim kami",
+    "heroCtaSecondary": "Lihat layanan",
+    "boardTitle": "Cara kami terlibat",
+    "boardEngagement": "Layanan",
+    "boardType": "Tipe",
+    "boardFlowLabel": "Alur kerja",
+    "boardSteps": ["Lingkup", "Tim", "Jalankan", "Lapor"],
+    "bpoChips": ["Alur kerja", "Kepemilikan", "Tinjauan"],
+    "models": [
+      {
+        "title": "Project / Seasonal Manpower Outsourcing",
+        "tag": "Proyek",
+        "summary": "Tim yang ditempatkan untuk proyek atau musim tertentu, berikut kontrak dan pengawasannya."
+      },
+      {
+        "title": "Recruitment Process Outsourcing (RPO)",
+        "tag": "Tetap",
+        "summary": "Proses rekrutmen dijalankan tim kami dari pencarian hingga penempatan."
+      },
+      {
+        "title": "Employer of Record (EOR)",
+        "tag": "Kepatuhan",
+        "summary": "Kami mempekerjakan orang atas nama Anda — kontrak, payroll, dan kepatuhan — sementara Anda mengarahkan pekerjaannya."
+      },
+      {
+        "title": "Business Process Outsourcing (BPO)",
+        "tag": "Proses",
+        "summary": "Proses bisnis dijalankan tim yang kami supervisi dengan alur kerja dan tinjauan kualitas yang disepakati."
+      }
+    ],
+    "modelsTitle": "Pilih model yang sesuai dengan pekerjaan",
+    "modelsLead": "Penempatan dan process outsourcing berjalan dengan disiplin operasi yang sama: tetapkan lingkup, pilih tim, siapkan SOP, jalankan dan evaluasi.",
+    "modelTypes": {
+      "project": "Proyek",
+      "permanent": "Tetap",
+      "compliance": "Kepatuhan",
+      "process": "Proses"
+    },
+    "bpoLane": "Lingkup · Tim · Tinjau",
+    "processTitle": "Cara kami menjalankan pekerjaan",
+    "processLead": "Empat langkah yang sama berlaku untuk tim yang ditempatkan maupun proses yang dijalankan.",
+    "steps": [
+      {
+        "title": "Pahami kebutuhan dan proses",
+        "body": "Kami petakan lingkup, peran, shift, serah terima, dan proses tempat tim bekerja."
+      },
+      {
+        "title": "Pilih dan saring tim",
+        "body": "Kami cari, nilai, dan saring orang sesuai peran dan pekerjaannya."
+      },
+      {
+        "title": "Onboarding dan tetapkan SOP",
+        "body": "Kontrak, induksi, alur kerja, dan garis supervisi disiapkan."
+      },
+      {
+        "title": "Operasikan dan evaluasi",
+        "body": "Kami jalankan tim atau prosesnya, periksa kualitas, dan sesuaikan yang perlu."
+      }
+    ],
+    "sectorsTitle": "Sektor, peran, dan proses",
+    "sectorsLead": "Di mana tim kami bekerja, dan proses apa yang kami jalankan.",
+    "rolesLabel": "Peran yang kami tempatkan",
+    "roles": [
+      "Operator produksi",
+      "Staf gudang",
+      "Dukungan administrasi",
+      "Teknisi",
+      "Driver",
+      "Supervisor lapangan"
+    ],
+    "processesLabel": "Proses yang kami jalankan",
+    "processes": [
+      "Operasional pelanggan",
+      "Pengolahan data & dokumen",
+      "Administrasi back-office",
+      "Koordinasi rekrutmen",
+      "Operasional lapangan"
+    ],
+    "clientsTitle": "Klien yang kami dampingi",
+    "articlesTitle": "Artikel",
+    "articlesLead": "Catatan tentang tenaga kerja, proses, dan operasi.",
+    "articlesAll": "Semua artikel",
+    "faqTitle": "Pertanyaan umum",
+    "faqLead": "Jawaban singkat tentang lingkup, kontrak, dan cara kami bekerja.",
+    "faqAll": "Semua FAQ",
+    "ctaTitle": "Ceritakan lingkupnya. Kami petakan tim dan prosesnya.",
+    "ctaLead": "Sampaikan peran, volume, atau proses yang perlu dijalankan. Kami akan membalas dengan lingkup dan langkah berikutnya.",
+    "ctaButton": "Hubungi tim kami"
+  },
+  "about": {
+    "metaTitle": "Tentang",
+    "metaDescription": "Sigma Manpower menempatkan tim proyek dan musiman, merekrut staf tetap, mempekerjakan orang atas nama Anda, dan menjalankan proses bisnis untuk perusahaan di Indonesia.",
+    "title": "Mitra tenaga kerja yang juga menjalankan pekerjaannya",
+    "lead": "Sigma Manpower adalah brand tenaga kerja dan business process outsourcing dari Sigma Talenta Group.",
+    "body": [
+      "Kami menempatkan tim proyek dan musiman, merekrut staf tetap melalui RPO, mempekerjakan orang atas nama Anda melalui EOR, dan menjalankan proses bisnis dengan tim yang kami supervisi.",
+      "Setiap kerja sama dimulai dari pekerjaannya sendiri: peran, shift, serah terima, dan proses tempat tim bekerja. Di situlah tim yang ditempatkan menjadi operasi yang berjalan — bukan sekadar daftar nama.",
+      "Sigma Manpower adalah satu dari tiga brand spesialis di bawah Sigma Talenta Group. Fokus kami adalah empat model kerja sama di situs ini: project dan seasonal manpower, RPO, EOR, dan BPO."
+    ],
+    "principlesTitle": "Cara kami bekerja",
+    "principles": [
+      {
+        "title": "Lingkup sebelum jumlah orang",
+        "body": "Kami tetapkan peran, shift, dan keluaran sebelum mengusulkan tim."
+      },
+      {
+        "title": "Supervisi menyatu",
+        "body": "Setiap tim punya garis supervisi; setiap proses punya pemilik dan tinjauan."
+      },
+      {
+        "title": "Kontrak dan kepatuhan ditangani",
+        "body": "Kontrak kerja, administrasi payroll, dan hubungan industrial ada di kami."
+      },
+      {
+        "title": "Proses, bukan hanya penempatan",
+        "body": "Untuk BPO kami dokumentasikan alur kerjanya, jalankan, lalu tinjau kualitasnya."
+      }
+    ],
+    "teamTitle": "Tim",
+    "teamLead": "Orang-orang yang memetakan lingkup, mensupervisi, dan menjalankan kerja sama.",
+    "ctaTitle": "Perlu tim — atau proses yang dijalankan?",
+    "ctaLead": "Ceritakan apa yang perlu dihasilkan pekerjaan itu. Kami petakan tim dan prosesnya.",
+    "ctaButton": "Hubungi tim kami"
+  },
+  "services": {
+    "metaTitle": "Layanan",
+    "metaDescription": "Project dan seasonal manpower, recruitment process outsourcing, employer of record, dan business process outsourcing dari Sigma Manpower.",
+    "title": "Layanan",
+    "lead": "Empat model kerja sama, satu disiplin operasi.",
+    "emptyTitle": "Belum ada layanan yang dipublikasikan",
+    "emptyDescription": "Katalog layanan sedang diperbarui. Hubungi kami untuk lingkup yang berlaku.",
+    "detail": {
+      "overviewTitle": "Ringkasan",
+      "howWeRunTitle": "Cara kami menjalankan kerja sama ini",
+      "otherTitle": "Layanan lain",
+      "otherLink": "Semua layanan",
+      "ctaTitle": "Diskusikan kerja sama ini",
+      "ctaLead": "Sampaikan lingkup, peran, atau proses yang perlu dijalankan.",
+      "ctaButton": "Hubungi tim kami",
+      "fallbackSummary": "Detail layanan sedang diperbarui. Hubungi kami untuk lingkup yang berlaku."
+    }
+  },
+  "industries": {
+    "metaTitle": "Industri",
+    "metaDescription": "Sektor tempat Sigma Manpower menempatkan tim dan menjalankan proses bisnis.",
+    "title": "Industri",
+    "lead": "Sektor tempat kami menempatkan tim dan menjalankan proses.",
+    "emptyTitle": "Belum ada industri yang dipublikasikan",
+    "emptyDescription": "Detail sektor sedang diperbarui. Hubungi kami untuk pengalaman yang berlaku.",
+    "detail": {
+      "otherTitle": "Industri lain",
+      "otherLink": "Semua industri",
+      "ctaTitle": "Tenaga kerja dan proses untuk sektor ini",
+      "ctaLead": "Sampaikan peran, shift, atau proses yang perlu dijalankan.",
+      "ctaButton": "Hubungi tim kami",
+      "fallbackDescription": "Detail sektor sedang diperbarui. Hubungi kami untuk pengalaman yang berlaku."
+    }
+  },
+  "articles": {
+    "metaTitle": "Artikel",
+    "metaDescription": "Catatan tentang tenaga kerja, proses, dan operasi dari Sigma Manpower.",
+    "title": "Artikel",
+    "lead": "Catatan tentang tenaga kerja, proses, dan operasi.",
+    "emptyTitle": "Belum ada artikel",
+    "emptyDescription": "Kami menulis catatan tentang operasi tenaga kerja dan proses di sini. Kembali lagi nanti.",
+    "readingTime": "{minutes} menit baca",
+    "published": "Dipublikasikan",
+    "shareLabel": "Bagikan",
+    "backToList": "Semua artikel",
+    "relatedCtaTitle": "Diskusikan lingkup Anda",
+    "relatedCtaLead": "Sampaikan peran atau proses yang perlu dijalankan."
+  },
+  "faqs": {
+    "metaTitle": "FAQ",
+    "metaDescription": "Pertanyaan umum tentang layanan tenaga kerja dan business process outsourcing Sigma Manpower.",
+    "title": "FAQ",
+    "lead": "Jawaban singkat tentang lingkup, kontrak, dan cara kami bekerja.",
+    "emptyTitle": "Belum ada FAQ",
+    "emptyDescription": "Pertanyaan dan jawaban sedang diperbarui. Hubungi kami untuk detailnya.",
+    "ctaTitle": "Masih ada pertanyaan?",
+    "ctaLead": "Kirimkan ke tim kami dan kami jawab langsung.",
+    "ctaButton": "Hubungi tim kami"
+  },
+  "contact": {
+    "metaTitle": "Kontak",
+    "metaDescription": "Hubungi Sigma Manpower tentang tim proyek, RPO, employer of record, atau business process outsourcing.",
+    "title": "Hubungi tim kami",
+    "lead": "Sampaikan peran, volume, atau proses yang perlu dijalankan. Kami membalas dengan lingkup dan langkah berikutnya.",
+    "channelsTitle": "Kontak langsung",
+    "formTitle": "Kirim pertanyaan",
+    "formLead": "Untuk perusahaan dan tim. Kolom bertanda * wajib diisi.",
+    "form": {
+      "name": "Nama lengkap",
+      "company": "Perusahaan",
+      "email": "Email kerja",
+      "whatsapp": "Nomor WhatsApp",
+      "interest": "Apa yang Anda butuhkan?",
+      "message": "Lingkup atau pesan",
+      "messagePlaceholder": "Peran, volume, lokasi, tanggal mulai, atau proses yang perlu dijalankan.",
+      "submit": "Kirim pertanyaan",
+      "sending": "Mengirim…",
+      "successTitle": "Pertanyaan diterima",
+      "successLead": "Tim kami akan meninjau lingkupnya dan membalas lewat email atau WhatsApp.",
+      "sendAnother": "Kirim pertanyaan lain",
+      "errors": {
+        "validation": "Periksa kolom wajib lalu coba lagi.",
+        "rate": "Terlalu banyak pengiriman dari koneksi ini. Coba lagi beberapa menit lagi.",
+        "generic": "Pertanyaan gagal dikirim. Coba lagi atau kirim email ke kami.",
+        "unavailable": "Form tidak tersedia saat ini. Email kami di solutions@sigma-talenta.com."
+      }
+    },
+    "interestOptions": {
+      "project": "Project / Seasonal Manpower Outsourcing",
+      "rpo": "Recruitment Process Outsourcing (RPO)",
+      "eor": "Employer of Record (EOR)",
+      "bpo": "Business Process Outsourcing (BPO)",
+      "general": "Belum yakin"
+    }
+  },
+  "privacy": {
+    "metaTitle": "Kebijakan Privasi",
+    "title": "Kebijakan Privasi",
+    "updatedLabel": "Terakhir diperbarui",
+    "updated": "Desember 2026",
+    "intro": "Kebijakan ini menjelaskan bagaimana Sigma Manpower menangani informasi yang Anda kirim melalui situs ini.",
+    "sections": [
+      {
+        "heading": "Data yang kami kumpulkan",
+        "paragraphs": [
+          "Saat Anda mengirim formulir di situs ini, kami mengumpulkan data yang Anda isi: nama, email, nomor WhatsApp, perusahaan, layanan yang diminati, dan pesan Anda.",
+          "Server kami dapat mencatat data permintaan dasar seperti alamat IP dan user agent browser untuk keamanan dan pembatasan laju."
+        ]
+      },
+      {
+        "heading": "Cara kami menggunakannya",
+        "paragraphs": [
+          "Kami menggunakan data pertanyaan untuk membalas permintaan Anda, menyiapkan lingkup, dan mengelola hubungan kerja.",
+          "Catatan lead disimpan di sistem lead Sigma Talenta Group dan ditinjau oleh tim Manpower."
+        ]
+      },
+      {
+        "heading": "Berbagi",
+        "paragraphs": [
+          "Kami tidak menjual data kontak. Akses terbatas pada staf Sigma Talenta Group yang menangani pertanyaan dan penyedia layanan yang menghosting situs, API, dan basis data."
+        ]
+      },
+      {
+        "heading": "Penyimpanan",
+        "paragraphs": [
+          "Catatan pertanyaan disimpan selama diperlukan untuk menindaklanjuti dan menjaga catatan bisnis. Anda dapat meminta penghapusan pertanyaan dengan mengirim email ke solutions@sigma-talenta.com."
+        ]
+      },
+      {
+        "heading": "Cookie dan preferensi",
+        "paragraphs": [
+          "Situs menyimpan preferensi tema dan pilihan bahasa di browser Anda untuk merender situs. Ini bukan profil iklan."
+        ]
+      },
+      {
+        "heading": "Kontak",
+        "paragraphs": [
+          "Untuk pertanyaan privasi atau permintaan data, kirim email ke solutions@sigma-talenta.com atau telepon 0817-7080-9009."
+        ]
+      }
+    ]
+  },
+  "notFound": {
+    "metaTitle": "Halaman tidak ditemukan",
+    "code": "404",
+    "title": "Halaman ini tidak ada di papan.",
+    "lead": "Alamatnya mungkin sudah berubah, atau halaman itu memang belum pernah dipublikasikan. Gunakan tautan di bawah untuk kembali ke pekerjaan.",
+    "pathLabel": "Alamat yang diminta",
+    "quickTitle": "Lanjut ke",
+    "links": [
+      { "label": "Beranda", "href": "/" },
+      { "label": "Layanan", "href": "/services" },
+      { "label": "Artikel", "href": "/articles" },
+      { "label": "Kontak", "href": "/contact" }
+    ],
+    "servicesTitle": "Model kerja sama",
+    "backHome": "Kembali ke beranda"
+  }
+}

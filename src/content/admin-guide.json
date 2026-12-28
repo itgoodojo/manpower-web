@@ -1,0 +1,645 @@
+{
+  "updated": "Desember 2026",
+  "title": "Panduan Admin Sigma Manpower",
+  "intro": "Semua yang perlu kamu ketahui untuk mengelola manpower.sigma-talenta.com — mulai dari login dan peran akun, artikel dwibahasa, layanan resmi, media, sampai alur yang menjelaskan apa yang berubah di situs publik setiap kali kamu menyimpan atau menghapus.",
+  "sections": [
+    {
+      "id": "mulai",
+      "title": "Mulai di sini — Login & peran",
+      "shortTitle": "Mulai di sini",
+      "icon": "start",
+      "path": "/admin/login",
+      "summary": "Login, peran akun, dan cara kerja singkat console admin Sigma Manpower.",
+      "paragraphs": [
+        "Console admin ini mengelola konten brand MANPOWER (manpower.sigma-talenta.com): artikel, halaman landing, layanan, industri, FAQ, dan media. Semua perubahan disimpan ke API pusat (sigma-talenta-api) lalu tampil di situs publik /en dan /id.",
+        "Alamat login: /admin/login. Setelah login kamu masuk ke Dashboard. Sidebar di kiri bisa diciutkan menjadi rail ikon (tombol di topbar, tarik rail di tepi sidebar, atau Ctrl/Cmd + B), dan statusnya diingat di browser."
+      ],
+      "bullets": [
+        {
+          "label": "SUPER_ADMIN",
+          "text": "melihat dan mengelola seluruh konten, plus menu Users (kelola akun pengguna + reset link) dan Products (metadata & status brand)."
+        },
+        {
+          "label": "PRODUCT_ADMIN",
+          "text": "hanya melihat dan mengelola konten brand-nya sendiri (MANPOWER). Menu Users dan Products tidak muncul di sidebar."
+        },
+        {
+          "label": "Batas data",
+          "text": "semua panggilan API dari console ini membawa header X-Product: MANPOWER, jadi daftar dan simpan data selalu ter-scope ke brand MANPOWER."
+        }
+      ],
+      "callouts": [
+        {
+          "tone": "tip",
+          "title": "Banner password awal",
+          "text": "Kalau akunmu dibuat Super Admin dengan password awal, muncul banner kuning di atas halaman admin sampai kamu mengganti password di Account (/admin/account)."
+        },
+        {
+          "tone": "important",
+          "title": "Reset password lewat link",
+          "text": "Lupa password? Minta link reset ke Super Admin (atau buka admin pusat sigma-talenta-web). Link sekali pakai, berlaku 24 jam, dan dibagikan manual — sistem tidak mengirim email otomatis."
+        },
+        {
+          "tone": "warning",
+          "title": "Kebijakan password",
+          "text": "Password baru minimal 8 karakter, mengandung huruf kecil, huruf besar, angka, dan satu karakter khusus."
+        }
+      ]
+    },
+    {
+      "id": "dashboard",
+      "title": "Dashboard",
+      "icon": "dashboard",
+      "path": "/admin",
+      "summary": "Ringkasan angka konten dan pintasan ke pekerjaan yang paling sering dilakukan.",
+      "bullets": [
+        {
+          "label": "Kartu statistik",
+          "text": "jumlah artikel (terbit & draf), halaman, layanan, industri, FAQ, media (jumlah + ukuran file), dan Users (khusus Super Admin)."
+        },
+        {
+          "label": "Recent activity",
+          "text": "lima aktivitas terakhir dari audit log; klik View all untuk daftar lengkap dengan filter."
+        },
+        {
+          "label": "Quick actions",
+          "text": "pintasan menulis artikel, menambah layanan/FAQ, upload media, dan membuka panduan ini."
+        }
+      ],
+      "callouts": [
+        {
+          "tone": "important",
+          "title": "Cakupan angka",
+          "text": "Angka mengikuti scope brand MANPOWER. Jika API pusat sedang tidak bisa dihubungi, kartu menampilkan tanda — dan modul lain tetap bisa dibuka."
+        }
+      ]
+    },
+    {
+      "id": "articles",
+      "title": "Articles — Artikel & Blog",
+      "icon": "articles",
+      "path": "/admin/articles",
+      "summary": "Menulis, menerbitkan, dan mengarsipkan artikel untuk /en/articles dan /id/articles.",
+      "bullets": [
+        {
+          "label": "Daftar artikel",
+          "text": "pencarian judul/slug, filter status (Draft/Published/Archived), paginasi, dan badge bahasa EN (hanya English) atau EN·ID (dua bahasa terisi)."
+        },
+        {
+          "label": "Editor",
+          "text": "konten rich text (Tiptap): heading H2–H4, bold/italic/underline/strike, bullet/numbered list, kutipan, code block, link, dan gambar dari Media library."
+        },
+        {
+          "label": "Dwibahasa",
+          "text": "tab English wajib; tab Bahasa Indonesia opsional (judul, excerpt, konten). Field Indonesia yang kosong otomatis fallback ke English per field di /id."
+        },
+        {
+          "label": "Cover & slug",
+          "text": "cover 16:9 opsional dari Media library atau URL; slug otomatis dari judul English (huruf kecil, angka, tanda hubung) dan bisa diedit manual."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Buka Content → Articles, klik New article",
+          "text": "Isi judul English — slug terisi otomatis mengikuti judul."
+        },
+        {
+          "title": "Tulis konten di tab English",
+          "text": "Gunakan toolbar; gambar disisipkan lewat tombol Image yang membuka Media library."
+        },
+        {
+          "title": "Pindah ke tab Bahasa Indonesia bila perlu",
+          "text": "Isi padanan bahasa Indonesia; biarkan kosong dulu jika belum siap — /id akan memakai versi English."
+        },
+        {
+          "title": "Pilih cover & status, lalu Save",
+          "text": "Published langsung tampil di /en/articles dan /id/articles; Draft tetap tersembunyi; Archived menyimpan data tanpa menampilkannya."
+        }
+      ],
+      "callouts": [
+        {
+          "tone": "tip",
+          "title": "HTML disanitasi server",
+          "text": "Konten editor disaring backend (tanpa script, style, atau atribut berbahaya) sebelum disimpan; situs merender HTML bersih itu di wrapper .rich-text."
+        },
+        {
+          "tone": "warning",
+          "title": "Ganti slug = URL berubah",
+          "text": "Belum ada redirect otomatis dari slug lama; tautan artikel yang sudah dibagikan akan 404."
+        }
+      ],
+      "impact": [
+        {
+          "action": "Simpan sebagai Draft",
+          "result": "Hanya terlihat di admin; tidak muncul di daftar artikel, beranda, maupun sitemap."
+        },
+        {
+          "action": "Ubah status ke Published",
+          "result": "Artikel tampil di /en/articles & /id/articles, beranda (3 terbaru), dan sitemap; tanggal terbit diisi otomatis."
+        },
+        {
+          "action": "Ubah status ke Archived",
+          "result": "Hilang dari daftar publik, beranda, dan sitemap; data & halaman admin tetap ada."
+        },
+        {
+          "action": "Isi field Bahasa Indonesia",
+          "result": "Pengunjung /id melihat versi Indonesia; field yang kosong tetap memakai versi English."
+        },
+        {
+          "action": "Ganti slug",
+          "result": "URL artikel berubah ke /articles/<slug-baru>; URL lama 404."
+        },
+        {
+          "action": "Hapus artikel",
+          "result": "Permanen — hilang dari publik, sitemap, dan admin; tidak bisa dikembalikan."
+        }
+      ]
+    },
+    {
+      "id": "pages",
+      "title": "Pages — Landing page",
+      "icon": "pages",
+      "path": "/admin/pages",
+      "summary": "Mengelola metadata & status halaman landing khusus (bisnis, pribadi, talent-solutions).",
+      "paragraphs": [
+        "Tampilan halaman landing ditulis di kode (src/landing-pages) dengan desainnya sendiri; console hanya mengelola data halamannya: judul, SEO/OG, dan status publikasi. Hanya slug yang terdaftar di LANDING_PAGES (bisnis, pribadi, talent-solutions) yang memiliki tampilan landing."
+      ],
+      "bullets": [
+        {
+          "label": "Field",
+          "text": "title, slug, status, SEO title/description, canonical URL, Open Graph (title, description, image), dan robots index."
+        },
+        {
+          "label": "URL publik",
+          "text": "/pages/<slug> (tanpa prefiks locale)."
+        }
+      ],
+      "impact": [
+        {
+          "action": "Status Published",
+          "result": "Halaman bisa diakses di /pages/<slug> dan masuk sitemap bila slug terdaftar di LANDING_PAGES."
+        },
+        {
+          "action": "Status Draft / Archived",
+          "result": "/pages/<slug> mengembalikan 404."
+        },
+        {
+          "action": "Ubah SEO / Open Graph",
+          "result": "Metadata dan kartu pratinjau media sosial ikut berubah."
+        }
+      ]
+    },
+    {
+      "id": "services",
+      "title": "Services — Katalog layanan resmi",
+      "icon": "services",
+      "path": "/admin/services",
+      "summary": "Empat layanan resmi MANPOWER yang tampil di /en/services, /id/services, beranda, dan sitemap.",
+      "paragraphs": [
+        "Urutan tampil mengikuti Sort order kecil → besar, dan hanya layanan berstatus ACTIVE yang ditampilkan. Halaman detail ada di /services/<slug>."
+      ],
+      "bullets": [
+        {
+          "label": "4 layanan resmi",
+          "text": "1) Project / Seasonal Manpower Outsourcing, 2) Recruitment Process Outsourcing (RPO), 3) Employer of Record (EOR), 4) Business Process Outsourcing (BPO)."
+        },
+        {
+          "label": "Field",
+          "text": "title, slug, short description (kartu & lead halaman detail), description (isi halaman detail, opsional), icon/image, Sort order, Status."
+        },
+        {
+          "label": "Sinkronisasi katalog",
+          "text": "backend menyediakan seeder (20261225000001-sync-manpower-services) untuk DB kosong/dev; perubahan produksi cukup lewat console ini atau admin pusat."
+        }
+      ],
+      "callouts": [
+        {
+          "tone": "warning",
+          "title": "Hindari klaim karangan",
+          "text": "Isi deskripsi dengan materi resmi; halaman layanan resmi mewakili penawaran perusahaan."
+        }
+      ],
+      "impact": [
+        {
+          "action": "Simpan layanan ACTIVE",
+          "result": "Kartu tampil di /en/services & /id/services, beranda, dan layanan terkait; sitemap ikut diperbarui. Umumnya tampil pada request berikutnya."
+        },
+        {
+          "action": "Nonaktifkan (INACTIVE)",
+          "result": "Hilang dari daftar & beranda; /services/<slug> menjadi 404; sitemap tidak mencantumkannya."
+        },
+        {
+          "action": "Ubah Sort order",
+          "result": "Posisi kartu di daftar layanan, beranda, dan layanan terkait berubah."
+        },
+        {
+          "action": "Ganti slug",
+          "result": "URL detail berubah; URL lama 404."
+        },
+        {
+          "action": "Hapus layanan",
+          "result": "Permanen — tidak tampil lagi di mana pun."
+        }
+      ]
+    },
+    {
+      "id": "industries",
+      "title": "Industries — Sektor yang dilayani",
+      "icon": "industries",
+      "path": "/admin/industries",
+      "summary": "Sektor industri — tampil di /en/industries, /id/industries, dan beranda.",
+      "bullets": [
+        {
+          "label": "Field",
+          "text": "name, slug, description, image, Sort order, Status."
+        },
+        {
+          "label": "Tampilan",
+          "text": "hanya ACTIVE yang tampil; beranda menampilkan 4 teratas sesuai urutan; detail di /industries/<slug>."
+        }
+      ],
+      "impact": [
+        {
+          "action": "Simpan ACTIVE",
+          "result": "Kartu industri tampil di daftar & beranda; halaman detail dapat diakses."
+        },
+        {
+          "action": "Nonaktifkan / hapus",
+          "result": "Hilang dari daftar, beranda, dan sitemap; URL lama 404."
+        },
+        {
+          "action": "Ganti slug",
+          "result": "URL detail berubah; URL lama 404."
+        }
+      ]
+    },
+    {
+      "id": "faqs",
+      "title": "FAQs — Pertanyaan umum",
+      "icon": "faqs",
+      "path": "/admin/faqs",
+      "summary": "Pertanyaan umum — tampil di /en/faqs, /id/faqs, dan 5 FAQ teratas di beranda.",
+      "bullets": [
+        {
+          "label": "Field",
+          "text": "question, answer, Sort order, Status."
+        },
+        {
+          "label": "Urutan",
+          "text": "mengikuti Sort order; beranda mengambil maksimal 5 FAQ ACTIVE teratas."
+        }
+      ],
+      "impact": [
+        {
+          "action": "Simpan ACTIVE",
+          "result": "FAQ muncul di halaman FAQ dan beranda (maks 5 sesuai urutan)."
+        },
+        {
+          "action": "Nonaktifkan / hapus",
+          "result": "Hilang dari halaman FAQ, beranda, dan sitemap."
+        }
+      ]
+    },
+    {
+      "id": "media",
+      "title": "Media — Pustaka gambar",
+      "icon": "media",
+      "path": "/admin/media",
+      "summary": "Pustaka file gambar untuk cover artikel, gambar konten, ikon layanan, dan gambar industri.",
+      "steps": [
+        {
+          "title": "Buka Library → Media",
+          "text": "Lihat galeri, cari nama file, atau upload file baru (drag & drop / klik area upload)."
+        },
+        {
+          "title": "Upload file",
+          "text": "Maksimal 10 MB. Di produksi file disimpan di Cloudflare R2; di lokal di folder /uploads dan diproxy oleh situs ke origin API."
+        },
+        {
+          "title": "Pakai di konten",
+          "text": "Saat menulis artikel / layanan / industri, tombol Image atau Choose membuka Media library; URL juga bisa disalin lewat tombol Copy URL."
+        }
+      ],
+      "callouts": [
+        {
+          "tone": "warning",
+          "title": "Cek sebelum hapus",
+          "text": "Menghapus media bersifat permanen. URL yang masih dipakai sebagai cover artikel atau gambar konten akan rusak (gambar 404)."
+        }
+      ],
+      "impact": [
+        {
+          "action": "Upload media",
+          "result": "File masuk pustaka dan bisa dipakai; situs publik tidak berubah sampai file dipakai di konten."
+        },
+        {
+          "action": "Hapus media",
+          "result": "File hilang dari pustaka; semua konten yang merujuk URL tersebut menampilkan gambar rusak."
+        }
+      ]
+    },
+    {
+      "id": "activity",
+      "title": "Activity — Jejak audit",
+      "icon": "activity",
+      "path": "/admin/activity",
+      "summary": "Catatan siapa melakukan apa dan kapan: login, create, update, delete, publish, reset password.",
+      "bullets": [
+        {
+          "label": "Isi",
+          "text": "waktu, aktor, action (badge), entity, target, produk, dan metadata yang bisa dibuka."
+        },
+        {
+          "label": "Filter",
+          "text": "action, entity, produk, rentang tanggal, plus paginasi."
+        },
+        {
+          "label": "Cakupan peran",
+          "text": "PRODUCT_ADMIN hanya melihat aktivitas brand-nya; SUPER_ADMIN melihat semuanya."
+        }
+      ]
+    },
+    {
+      "id": "admins",
+      "title": "Users — Kelola akun pengguna",
+      "shortTitle": "Users",
+      "icon": "admins",
+      "path": "/admin/admins",
+      "badge": "Super Admin",
+      "summary": "Membuat user baru, mengubah role/brand, menonaktifkan, dan membuat link reset password.",
+      "steps": [
+        {
+          "title": "Buat user",
+          "text": "New user → isi nama, email, role, brand (wajib untuk Product Admin), dan password awal. Password wajib memenuhi policy: minimal 8 karakter, 1 huruf kecil, 1 huruf besar, 1 angka, dan 1 karakter khusus (checklist tampil langsung di form; tombol Generate membuat password kuat acak). User wajib mengganti password saat login pertama."
+        },
+        {
+          "title": "Ubah / nonaktifkan",
+          "text": "Edit nama, role, brand, atau status (ACTIVE/DISABLED). Aksi di tabel memakai ikon: pensil (edit), kunci (reset link), dan aktif/nonaktifkan. Tidak ada hapus permanen; Super Admin aktif terakhir dan akun sendiri dilindungi."
+        },
+        {
+          "title": "Reset link",
+          "text": "Tombol ikon kunci (Reset link) → Generate link → tampil sekali, berlaku 24 jam, sekali pakai. Password baru yang diset lewat link wajib memenuhi aturan yang sama (min 8 karakter, huruf kecil, huruf besar, angka, karakter khusus). Bagikan manual ke user lewat kanal pribadi (WhatsApp/email di luar sistem)."
+        }
+      ],
+      "callouts": [
+        {
+          "tone": "important",
+          "title": "Tidak ada email otomatis",
+          "text": "Kamu yang membagikan link reset. Membuat link baru otomatis menggugurkan link lama milik user tersebut."
+        },
+        {
+          "tone": "important",
+          "title": "Policy password",
+          "text": "Semua jalur set password (password awal user baru, Reset link, dan ganti password di Account) memakai aturan yang sama: minimal 8 karakter, 1 huruf kecil, 1 huruf besar, 1 angka, dan 1 karakter khusus."
+        }
+      ],
+      "impact": [
+        {
+          "action": "Nonaktifkan user",
+          "result": "Sesi user itu langsung tidak berlaku (401) dan ia tidak bisa login sampai diaktifkan kembali."
+        },
+        {
+          "action": "Buat reset link",
+          "result": "Link baru berlaku 24 jam sekali pakai; password lama tetap sampai link dipakai."
+        },
+        {
+          "action": "Ubah role / brand user",
+          "result": "Token lama langsung gugur; user harus login ulang dengan hak baru."
+        }
+      ]
+    },
+    {
+      "id": "products",
+      "title": "Products — Brand Sigma Talenta",
+      "shortTitle": "Products",
+      "icon": "products",
+      "path": "/admin/products",
+      "badge": "Super Admin",
+      "summary": "Melihat 4 brand (MAIN, PROFESSIONAL, MANPOWER, HOSPITALITY) — halaman ini read-only di console situs; metadata & status produk diurus tim Sigma Talenta Group (admin pusat / API pusat).",
+      "bullets": [
+        {
+          "label": "Read-only",
+          "text": "di console ini hanya bisa melihat nama, domain, deskripsi, status, dan jumlah admin/konten per brand. Tidak ada tombol ubah atau nonaktifkan."
+        },
+        {
+          "label": "Diurus pusat",
+          "text": "perubahan nama/domain/deskripsi/status produk dilakukan tim Sigma Talenta Group lewat admin pusat atau API pusat (PATCH /api/admin/products/:id, khusus Super Admin)."
+        }
+      ],
+      "callouts": [
+        {
+          "tone": "warning",
+          "title": "Hati-hati menonaktifkan produk (tim pusat)",
+          "text": "Produk INACTIVE membuat semua endpoint publik brand itu mengembalikan 404 — situs publik MANPOWER tidak bisa mengambil konten sampai diaktifkan lagi."
+        }
+      ],
+      "impact": [
+        {
+          "action": "Admin pusat mengubah nama / domain / deskripsi",
+          "result": "Metadata brand berubah dan dipakai label/permukaan yang membacanya."
+        },
+        {
+          "action": "Admin pusat menonaktifkan produk (INACTIVE)",
+          "result": "Semua endpoint publik brand tersebut 404 → halaman publik MANPOWER kehilangan data CMS."
+        }
+      ]
+    },
+    {
+      "id": "account",
+      "title": "Account — Profil & kata sandi",
+      "icon": "password",
+      "path": "/admin/account",
+      "summary": "Melihat identitas akun dan mengganti password milikmu sendiri (semua role).",
+      "bullets": [
+        {
+          "label": "Ganti password",
+          "text": "perlu password saat ini; aturan: min 8 karakter, huruf kecil, huruf besar, angka, karakter khusus. Form menampilkan toggle show/hide dan checklist aturan."
+        },
+        {
+          "label": "Sesi",
+          "text": "setelah password diganti, token lama gugur dan kamu tetap login dengan token baru."
+        },
+        {
+          "label": "Lupa password",
+          "text": "minta link reset ke Super Admin (menu Users → ikon kunci / Reset link)."
+        }
+      ]
+    },
+    {
+      "id": "alur",
+      "title": "Alur & dampak perubahan (impact)",
+      "shortTitle": "Alur & dampak",
+      "icon": "flow",
+      "summary": "Ringkasan alur kerja konten dan apa yang berubah di situs publik setiap kali kamu menyimpan atau menghapus.",
+      "paragraphs": [
+        "Halaman publik memakai cache 60 detik dengan tag per modul. Aksi simpan/hapus dari console ini langsung mem-purge tag terkait, jadi perubahan biasanya terlihat pada request berikutnya. Perubahan yang dilakukan dari luar console (admin pusat atau database) tampil paling lambat 60 detik; sitemap memakai cache 5 menit."
+      ],
+      "flows": [
+        {
+          "name": "Artikel baru → terbit",
+          "steps": [
+            "New article (judul English, slug otomatis)",
+            "Tulis konten EN, opsional ID",
+            "Pilih cover dari Media",
+            "Status Published → Save",
+            "Tampil di /en|/id/articles, beranda, sitemap"
+          ]
+        },
+        {
+          "name": "Ubah layanan resmi",
+          "steps": [
+            "Content → Services → Edit",
+            "Ubah judul/deskripsi/urutan atau status",
+            "Save → daftar, beranda & layanan terkait berubah",
+            "Halaman detail mengikuti slug"
+          ]
+        },
+        {
+          "name": "Publikasi gambar",
+          "steps": [
+            "Library → Media → Upload",
+            "Copy URL atau pilih dari media picker",
+            "Pakai di cover / gambar konten / ikon / gambar industri",
+            "File tidak tampil otomatis sebelum dipakai"
+          ]
+        },
+        {
+          "name": "Kelola admin",
+          "steps": [
+            "Super Admin → Users",
+            "Buat admin / Reset link / Nonaktifkan",
+            "Admin ganti password saat login pertama",
+            "Link reset berlaku 24 jam sekali pakai"
+          ]
+        }
+      ],
+      "impact": [
+        {
+          "action": "Artikel Published",
+          "result": "Tampil di /en|/id/articles, beranda (3 terbaru), dan sitemap."
+        },
+        {
+          "action": "Artikel Archived / Draft",
+          "result": "Tidak tampil di publik, beranda, maupun sitemap."
+        },
+        {
+          "action": "Hapus artikel / layanan / FAQ / industri",
+          "result": "Permanen; URL publik terkait 404 dan entri sitemap hilang."
+        },
+        {
+          "action": "Ganti slug konten",
+          "result": "URL berubah; URL lama 404 (tidak ada redirect otomatis)."
+        },
+        {
+          "action": "Isi field Bahasa Indonesia",
+          "result": "/id memakai versi Indonesia; field kosong fallback ke English."
+        },
+        {
+          "action": "Layanan / industri / FAQ dijadikan INACTIVE",
+          "result": "Hilang dari daftar, beranda, dan sitemap; detail 404."
+        },
+        {
+          "action": "Ubah Sort order",
+          "result": "Urutan kartu di daftar, beranda, dan blok terkait berubah."
+        },
+        {
+          "action": "Halaman landing Published",
+          "result": "/pages/<slug> bisa diakses; Draft/Archived → 404."
+        },
+        {
+          "action": "Upload / hapus media",
+          "result": "Upload hanya menambah pustaka; hapus membuat gambar yang merujuk URL itu rusak."
+        },
+        {
+          "action": "Nonaktifkan user",
+          "result": "Sesi admin langsung dicabut; tidak bisa login sampai aktif kembali."
+        },
+        {
+          "action": "Produk MANPOWER INACTIVE",
+          "result": "Semua endpoint publik MANPOWER 404 → situs kehilangan data CMS."
+        },
+        {
+          "action": "Klien ACTIVE ditambah (admin pusat)",
+          "result": "Dinding logo beranda memakai data API menggantikan 6 logo legacy; daftar kosong kembali ke legacy."
+        }
+      ],
+      "callouts": [
+        {
+          "tone": "tip",
+          "title": "Prinsip aman",
+          "text": "Lebih aman mengarsipkan (artikel/halaman) atau menonaktifkan (layanan/industri/FAQ) daripada menghapus — data tetap tersimpan dan bisa diaktifkan lagi."
+        }
+      ]
+    },
+    {
+      "id": "pusat",
+      "title": "Fitur di admin pusat (sigma-talenta-web)",
+      "shortTitle": "Admin pusat",
+      "icon": "clients",
+      "path": "sigma-talenta-web/admin",
+      "badge": "Admin pusat",
+      "summary": "Fitur yang dikelola di admin console pusat, bukan di console situs MANPOWER ini.",
+      "paragraphs": [
+        "Admin console pusat di sigma-talenta-web (/admin) dipakai bersama seluruh brand Sigma Talenta Group. Jangan membuat console/CMS baru di repo ini untuk fitur-fitur berikut — kelola di sana agar ketiga brand konsisten."
+      ],
+      "bullets": [
+        {
+          "label": "Clients (logo klien)",
+          "text": "tampil di beranda sebagai dinding logo tile putih (GET /api/public/clients, X-Product MANPOWER). Selama belum ada klien ACTIVE, section klien disembunyikan; logo brand lain tidak pernah dipakai. Begitu ada ≥1 klien ACTIVE, data API menggantikannya."
+        },
+        {
+          "label": "Leads",
+          "text": "pesan dari formulir kontak situs dan tipe-tipe lead."
+        },
+        {
+          "label": "Brands & Team",
+          "text": "profil brand/chapter dan foto tim di halaman About (Team khusus SUPER_ADMIN)."
+        },
+        {
+          "label": "Users & Media",
+          "text": "kelola akun pengguna pusat, reset link, dan media library yang dipakai bersama."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Tanya jawab cepat",
+      "icon": "faq",
+      "summary": "Pertanyaan yang paling sering muncul saat mengelola situs.",
+      "faqs": [
+        {
+          "q": "Perubahan saya tidak langsung terlihat di situs. Kenapa?",
+          "a": "Halaman publik memakai cache 60 detik. Simpan/hapus dari console ini mem-purge tag modul sehingga biasanya langsung tampil; perubahan dari luar console (admin pusat/database) tampil ≤60 detik dan sitemap ≤5 menit. Coba refresh keras (Ctrl/Cmd+Shift+R)."
+        },
+        {
+          "q": "Kenapa /id masih menampilkan bahasa Inggris?",
+          "a": "Field titleId/excerptId/contentId kosong. /id memakai field Indonesia bila terisi dan fallback ke English per field. Isi tab Bahasa Indonesia di editor artikel."
+        },
+        {
+          "q": "Menu Users dan Products tidak ada di sidebar?",
+          "a": "Akunmu PRODUCT_ADMIN. Dua menu itu hanya untuk SUPER_ADMIN."
+        },
+        {
+          "q": "Saya tidak sengaja menghapus — bisa dikembalikan?",
+          "a": "Tidak; hapus bersifat permanen. Untuk konten yang mungkin dipakai lagi, gunakan Draft/Archived (artikel/halaman) atau INACTIVE (layanan/industri/FAQ)."
+        },
+        {
+          "q": "Kenapa gambar di artikel rusak?",
+          "a": "File media sudah dihapus atau URL-nya bukan dari Media library. Upload ulang lalu pilih dari media picker."
+        },
+        {
+          "q": "Kenapa halaman lama 404 setelah slug diganti?",
+          "a": "Belum ada redirect otomatis dari slug lama. Pakai slug lama jika tautan sudah tersebar, atau minta redirect teknis."
+        },
+        {
+          "q": "Siapa yang mengelola logo klien, lead, tim, dan brand?",
+          "a": "Admin pusat sigma-talenta-web (/admin) — bukan di console MANPOWER ini."
+        },
+        {
+          "q": "Apakah panduan ini tersedia dalam PDF?",
+          "a": "Ya — tombol Download PDF di bagian atas halaman ini membuka public/docs/panduan-admin-sigma-manpower.pdf."
+        }
+      ]
+    }
+  ]
+}
