@@ -63,7 +63,7 @@ export default async function AboutPage({
           </div>
 
           <div>
-            <h2 className="font-heading text-2xl font-semibold">
+            <h2 className="font-heading text-2xl font-semibold sm:text-3xl">
               {dict.about.principlesTitle}
             </h2>
             <ul className="mt-5 grid gap-px border-2 border-foreground/90 bg-foreground/25">
@@ -83,7 +83,7 @@ export default async function AboutPage({
 
         {team.length > 0 ? (
           <section className="mt-14 border-t-2 border-foreground/90 pt-8">
-            <h2 className="font-heading text-2xl font-semibold">
+            <h2 className="font-heading text-2xl font-semibold sm:text-3xl">
               {dict.about.teamTitle}
             </h2>
             <p className="mt-2 max-w-[62ch] text-base leading-7 text-muted-foreground">
@@ -104,7 +104,7 @@ export default async function AboutPage({
                     className="flex items-center gap-4 border-2 border-foreground/90 bg-card p-4"
                   >
                     {member.photoUrl ? (
-                      <div className="relative size-16 shrink-0 overflow-hidden border border-foreground/30 bg-muted">
+                      <div className="relative size-16 shrink-0 overflow-hidden border border-foreground/40 bg-muted">
                         <Image
                           src={mediaUrl(member.photoUrl)}
                           alt=""
@@ -114,7 +114,7 @@ export default async function AboutPage({
                         />
                       </div>
                     ) : (
-                      <span className="grid size-16 shrink-0 place-items-center border border-foreground/30 bg-flame-soft font-heading text-lg font-semibold text-accent">
+                      <span className="grid size-16 shrink-0 place-items-center border border-foreground/40 bg-flame-soft font-heading text-lg font-semibold text-accent">
                         {initials}
                       </span>
                     )}

@@ -160,9 +160,10 @@
       "title": "Pages — Landing page",
       "icon": "pages",
       "path": "/admin/pages",
-      "summary": "Mengelola metadata & status halaman landing khusus (bisnis, pribadi, talent-solutions).",
+      "summary": "Mengelola metadata & status halaman landing khusus (contoh: b2b).",
       "paragraphs": [
-        "Tampilan halaman landing ditulis di kode (src/landing-pages) dengan desainnya sendiri; console hanya mengelola data halamannya: judul, SEO/OG, dan status publikasi. Hanya slug yang terdaftar di LANDING_PAGES (bisnis, pribadi, talent-solutions) yang memiliki tampilan landing."
+        "Tampilan halaman landing ditulis di kode (src/landing-pages) dengan desainnya sendiri; console hanya mengelola data halamannya: judul, SEO/OG, dan status publikasi. Hanya slug yang terdaftar di LANDING_PAGES (src/landing-pages/index.ts; contoh: b2b) yang memiliki tampilan landing.",
+        "Hero landing memakai field title dan SEO description dari baris ini. Isi penawaran/audiens ada di komponen src/landing-pages/<slug>.tsx — untuk halaman baru, tambahkan komponen dan daftarkan slug-nya di LANDING_PAGES."
       ],
       "bullets": [
         {
@@ -171,7 +172,11 @@
         },
         {
           "label": "URL publik",
-          "text": "/pages/<slug> (tanpa prefiks locale)."
+          "text": "/pages/<slug> (tanpa prefiks locale, English-only)."
+        },
+        {
+          "label": "Judul SEO",
+          "text": "jangan menyertakan nama brand di SEO title — template halaman menambahkan \"| Sigma Talenta Manpower\" (contoh: Manpower for Business)."
         }
       ],
       "impact": [
@@ -209,7 +214,7 @@
         },
         {
           "label": "Sinkronisasi katalog",
-          "text": "backend menyediakan seeder (20261225000001-sync-manpower-services) untuk DB kosong/dev; perubahan produksi cukup lewat console ini atau admin pusat."
+          "text": "backend menyediakan seeder 20261225000001-sync-manpower-services untuk DB kosong/dev; di produksi perubahan dilakukan lewat console ini (/admin/services) atau API admin dengan header X-Product: MANPOWER — admin pusat tidak punya menu Services. Jangan hapus layanan lama, cukup INACTIVE."
         }
       ],
       "callouts": [
@@ -255,7 +260,7 @@
         },
         {
           "label": "Tampilan",
-          "text": "hanya ACTIVE yang tampil; beranda menampilkan 4 teratas sesuai urutan; detail di /industries/<slug>."
+          "text": "hanya ACTIVE yang tampil; beranda menampilkan pita sektor (marquee) dari industri ACTIVE sesuai urutan; detail di /industries/<slug>."
         }
       ],
       "impact": [
@@ -278,7 +283,7 @@
       "title": "FAQs — Pertanyaan umum",
       "icon": "faqs",
       "path": "/admin/faqs",
-      "summary": "Pertanyaan umum — tampil di /en/faqs, /id/faqs, dan 5 FAQ teratas di beranda.",
+      "summary": "Pertanyaan umum — tampil di /en/faqs, /id/faqs, dan hingga 6 FAQ teratas di beranda.",
       "bullets": [
         {
           "label": "Field",
@@ -286,13 +291,13 @@
         },
         {
           "label": "Urutan",
-          "text": "mengikuti Sort order; beranda mengambil maksimal 5 FAQ ACTIVE teratas."
+          "text": "mengikuti Sort order; beranda mengambil maksimal 6 FAQ ACTIVE teratas."
         }
       ],
       "impact": [
         {
           "action": "Simpan ACTIVE",
-          "result": "FAQ muncul di halaman FAQ dan beranda (maks 5 sesuai urutan)."
+          "result": "FAQ muncul di halaman FAQ dan beranda (maks 6 sesuai urutan)."
         },
         {
           "action": "Nonaktifkan / hapus",
@@ -504,6 +509,15 @@
           ]
         },
         {
+          "name": "Landing page → terbit",
+          "steps": [
+            "Content → Pages → New page",
+            "Slug sesuai LANDING_PAGES (contoh: b2b)",
+            "Isi judul + SEO description, status Published",
+            "Save → /pages/<slug> aktif (hero dari judul & SEO description)"
+          ]
+        },
+        {
           "name": "Kelola admin",
           "steps": [
             "Super Admin → Users",
@@ -560,7 +574,7 @@
         },
         {
           "action": "Klien ACTIVE ditambah (admin pusat)",
-          "result": "Dinding logo beranda memakai data API menggantikan 6 logo legacy; daftar kosong kembali ke legacy."
+          "result": "Section klien tampil di beranda memakai logo dari API (X-Product MANPOWER); saat daftar kosong atau API gagal, section disembunyikan — tidak memakai logo brand lain."
         }
       ],
       "callouts": [
@@ -585,11 +599,11 @@
       "bullets": [
         {
           "label": "Clients (logo klien)",
-          "text": "tampil di beranda sebagai dinding logo tile putih (GET /api/public/clients, X-Product MANPOWER). Selama belum ada klien ACTIVE, section klien disembunyikan; logo brand lain tidak pernah dipakai. Begitu ada ≥1 klien ACTIVE, data API menggantikannya."
+          "text": "tampil di beranda sebagai dinding logo tile putih (GET /api/public/clients, X-Product MANPOWER). Selama belum ada klien ACTIVE, section klien disembunyikan; logo brand lain tidak pernah dipakai."
         },
         {
           "label": "Leads",
-          "text": "pesan dari formulir kontak situs dan tipe-tipe lead."
+          "text": "pesan dari formulir kontak situs dan landing. Form hanya tampil bila ada lead type MANPOWER_CONTACT berstatus ACTIVE untuk produk MANPOWER — buat lewat API POST /api/admin/lead-types (admin pusat belum punya menu lead type); tanpa itu form diganti info email. Semua lead masuk ke menu Leads admin pusat."
         },
         {
           "label": "Brands & Team",
@@ -634,6 +648,14 @@
         {
           "q": "Siapa yang mengelola logo klien, lead, tim, dan brand?",
           "a": "Admin pusat sigma-talenta-web (/admin) — bukan di console MANPOWER ini."
+        },
+        {
+          "q": "Kenapa form kontak hanya menampilkan alamat email?",
+          "a": "Lead type MANPOWER_CONTACT belum ada atau berstatus INACTIVE untuk produk MANPOWER. Buat lewat API POST /api/admin/lead-types (kode MANPOWER_CONTACT, scope produk MANPOWER, field company + interest); setelah ACTIVE, form tampil lagi."
+        },
+        {
+          "q": "Di mana mengubah teks penawaran landing page?",
+          "a": "Judul dan lead hero diambil dari title dan SEO description baris Pages (slug sama dengan LANDING_PAGES). Isi section penawaran/audiens ada di komponen src/landing-pages/<slug>.tsx, jadi perubahan teks section perlu edit kode + deploy."
         },
         {
           "q": "Apakah panduan ini tersedia dalam PDF?",

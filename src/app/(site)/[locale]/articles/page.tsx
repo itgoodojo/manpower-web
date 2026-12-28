@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { getPublicList } from "@/lib/api";
 import type { Article } from "@/lib/types";
 import { Container } from "@/components/layout/container";
+import { Button } from "@/components/ui/button";
 import { InnerHero } from "@/components/site/inner-hero";
 import { ArticleRows } from "@/components/site/article-rows";
 import { Pagination } from "@/components/site/pagination";
@@ -72,6 +74,14 @@ export default async function ArticlesPage({
     redirect(localePath(locale, "/articles"));
   }
 
+  const contactAction = (
+    <Button asChild variant="outline" size="lg" className="px-4">
+      <Link href={localePath(locale, "/contact")}>
+        {dict.common.contactUs}
+      </Link>
+    </Button>
+  );
+
   return (
     <>
       <InnerHero
@@ -86,11 +96,13 @@ export default async function ArticlesPage({
           <SiteEmpty
             title={dict.common.unavailableTitle}
             description={dict.common.unavailableDescription}
+            action={contactAction}
           />
         ) : articles.length === 0 ? (
           <SiteEmpty
             title={dict.articles.emptyTitle}
             description={dict.articles.emptyDescription}
+            action={contactAction}
           />
         ) : (
           <>

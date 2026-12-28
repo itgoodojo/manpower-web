@@ -209,6 +209,10 @@ html.dark:has(.admin-theme) {
     @apply font-sans scroll-smooth;
     overflow-x: clip;
   }
+  :where(a, button, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
 }
 
 .hero-grid {
@@ -388,6 +392,9 @@ html.dark:has(.admin-theme) {
   .panduan-print .overflow-x-auto {
     overflow: visible !important;
   }
+  .panduan-grid {
+    display: block !important;
+  }
   .panduan-print table {
     min-width: 0 !important;
   }
@@ -407,20 +414,20 @@ html.dark:has(.admin-theme) {
     transform: translateX(-50%);
   }
 }
-.marquee {
+.marquee-viewport {
   mask-image: linear-gradient(
     to right,
-    transparent,
-    #000 6%,
-    #000 94%,
-    transparent
+    transparent 0,
+    #000 3rem,
+    #000 calc(100% - 3rem),
+    transparent 100%
   );
   -webkit-mask-image: linear-gradient(
     to right,
-    transparent,
-    #000 6%,
-    #000 94%,
-    transparent
+    transparent 0,
+    #000 3rem,
+    #000 calc(100% - 3rem),
+    transparent 100%
   );
 }
 .marquee-track {
@@ -428,7 +435,8 @@ html.dark:has(.admin-theme) {
   width: max-content;
   animation: marquee-scroll 38s linear infinite;
 }
-.marquee:hover .marquee-track {
+.marquee-viewport:hover .marquee-track,
+.marquee-viewport:focus-within .marquee-track {
   animation-play-state: paused;
 }
 
@@ -488,11 +496,33 @@ html.dark:has(.admin-theme) {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   .marquee-track,
   .nf-scan,
   .nf-spin-slow,
   .nf-stamp {
     animation: none;
+  }
+  .marquee-viewport {
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+  .marquee-track {
+    display: block;
+    width: 100%;
+  }
+  .marquee-track > [aria-hidden="true"] {
+    display: none;
+  }
+  .marquee-track > ul {
+    flex-wrap: wrap;
+    row-gap: 0.5rem;
+    padding: 0 1rem;
+  }
+  .marquee-track > ul > li > [aria-hidden="true"] {
+    display: none;
   }
   .nf-scan {
     display: none;

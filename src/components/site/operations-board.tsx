@@ -15,67 +15,55 @@ export function OperationsBoard({
   const steps = dict.home.boardSteps;
 
   return (
-    <div className="border-2 border-foreground bg-card shadow-[8px_8px_0_0_var(--flame)]">
+    <div className="border-2 border-foreground bg-card shadow-[6px_6px_0_0_var(--flame)]">
       <div className="bg-navy px-4 py-3 text-white">
         <p className="font-heading text-base font-semibold">
           {dict.home.boardTitle}
         </p>
       </div>
-      <div className="hidden grid-cols-[1fr_auto] gap-3 border-b border-border bg-muted px-4 py-2 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground sm:grid">
-        <span>{dict.home.boardEngagement}</span>
-        <span>{dict.home.boardType}</span>
-      </div>
+
       <ul>
         {dict.home.models.map((model, index) => {
           const meta = ENGAGEMENT_MODELS[index];
+          const linked = linkedSlugs?.has(meta.slug) ?? true;
           const body = (
-            <span className="grid grid-cols-[1fr_auto] items-center gap-3">
-              <span className="min-w-0">
-                <span className="block text-sm font-semibold leading-5">
-                  {model.title}
-                </span>
-                {meta.bpo ? (
-                  <span className="mt-2 flex flex-wrap gap-1.5">
-                    {dict.home.bpoChips.map((chip) => (
-                      <span
-                        key={chip}
-                        className="border border-accent/40 bg-background px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.1em] text-accent"
-                      >
-                        {chip}
-                      </span>
-                    ))}
-                  </span>
-                ) : null}
+            <span className="grid w-full grid-cols-1 gap-1.5 sm:grid-cols-[1fr_auto] sm:items-center sm:gap-3">
+              <span className="text-[15px] font-semibold leading-5">
+                {model.title}
               </span>
-              <span className="border border-foreground/70 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em]">
+              <span className="justify-self-start border border-foreground/40 px-2 py-1 font-mono text-[11px] uppercase leading-none tracking-[0.04em] sm:justify-self-auto">
                 {model.tag}
               </span>
             </span>
           );
 
-          const linked = linkedSlugs?.has(meta.slug) ?? true;
-
           return (
-            <li key={model.title} className="border-b border-border last:border-b-0">
+            <li
+              key={model.title}
+              className="border-b border-border last:border-b-0"
+            >
               {linked ? (
                 <Link
                   href={localePath(locale, `/services/${meta.slug}`)}
-                  className="block px-4 py-3.5 transition-colors hover:bg-flame-soft"
+                  className="flex min-h-[56px] items-center px-4 py-3 transition-colors hover:bg-flame-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
                 >
                   {body}
                 </Link>
               ) : (
-                <div className="px-4 py-3.5">{body}</div>
+                <div className="flex min-h-[56px] items-center px-4 py-3">
+                  {body}
+                </div>
               )}
             </li>
           );
         })}
       </ul>
-      <div className="border-t-2 border-foreground bg-flame-soft px-4 py-3">
-        <ol
-          aria-label={dict.home.boardFlowLabel}
-          className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] uppercase tracking-[0.1em] text-foreground"
-        >
+
+      <div className="flex flex-col gap-2 border-t-2 border-foreground bg-flame-soft px-4 py-3.5 sm:flex-row sm:items-center sm:gap-4">
+        <p className="shrink-0 font-mono text-[11px] uppercase tracking-[0.08em] text-foreground/70">
+          {dict.home.boardFlowLabel}
+        </p>
+        <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] tracking-[0.04em] text-foreground">
           {steps.map((step, index) => (
             <li key={step} className="flex items-center gap-2">
               {index > 0 ? (

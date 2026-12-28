@@ -58,11 +58,8 @@
     "heroCtaPrimary": "Talk to our team",
     "heroCtaSecondary": "See our services",
     "boardTitle": "How we engage",
-    "boardEngagement": "Engagement",
-    "boardType": "Type",
     "boardFlowLabel": "Engagement flow",
     "boardSteps": ["Scope", "Team", "Run", "Report"],
-    "bpoChips": ["Workflow", "Ownership", "Review"],
     "models": [
       {
         "title": "Project / Seasonal Manpower Outsourcing",
@@ -93,7 +90,12 @@
       "compliance": "Compliance",
       "process": "Process"
     },
-    "bpoLane": "Scope · Team · Review",
+    "lanes": {
+      "project": "Scope · Deploy · Supervise",
+      "permanent": "Source · Screen · Place",
+      "compliance": "Contract · Payroll · Comply",
+      "process": "Scope · Team · Review"
+    },
     "processTitle": "How we run the work",
     "processLead": "The same four steps apply to a placed team and to an outsourced process.",
     "steps": [
@@ -116,6 +118,9 @@
     ],
     "sectorsTitle": "Sectors, roles, and processes",
     "sectorsLead": "Where our teams work, and the processes we run.",
+    "sectorsLabel": "Sectors we serve",
+    "rolesProcessesTitle": "Roles and processes",
+    "rolesProcessesLead": "The roles we place and the processes we run.",
     "rolesLabel": "Roles we place",
     "roles": [
       "Production operator",

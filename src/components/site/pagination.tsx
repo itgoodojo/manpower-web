@@ -43,7 +43,7 @@ export function Pagination({
       : localePath(locale, basePath);
 
   const linkBase =
-    "inline-flex h-10 min-w-10 items-center justify-center gap-1 rounded-lg border border-foreground/30 px-3 text-sm font-medium text-foreground transition-colors hover:border-accent hover:text-accent";
+    "inline-flex h-10 min-w-10 items-center justify-center gap-1 rounded-lg border border-foreground/40 px-3 text-sm font-medium text-foreground transition-colors hover:border-accent hover:text-accent";
 
   return (
     <nav

@@ -1,28 +1,47 @@
+import Link from "next/link";
 import type { Industry } from "@/lib/types";
+import { localePath, type Locale } from "@/i18n/config";
 
-export function SectorMarquee({ industries }: { industries: Industry[] }) {
+const itemClass =
+  "flex shrink-0 items-center gap-8 whitespace-nowrap pr-8 font-heading text-lg font-semibold uppercase tracking-wide";
+const linkClass =
+  "rounded-sm transition-colors hover:text-white/80 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-4 focus-visible:ring-offset-navy";
+
+export function SectorMarquee({
+  industries,
+  locale,
+}: {
+  industries: Industry[];
+  locale: Locale;
+}) {
   if (industries.length === 0) return null;
 
   return (
-    <div className="marquee overflow-hidden border-y-2 border-foreground/90 bg-navy py-3 text-white">
-      <div className="marquee-track">
-        {[0, 1].map((pass) => (
-          <div
-            key={pass}
-            aria-hidden={pass === 1 ? true : undefined}
-            className="flex shrink-0 items-center gap-8 pr-8"
-          >
+    <div className="border-b-2 border-foreground/90 bg-navy text-white">
+      <div className="marquee-viewport overflow-hidden py-3.5">
+        <div className="marquee-track">
+          <ul className="flex shrink-0 items-center">
             {industries.map((industry) => (
-              <span
-                key={`${pass}-${industry.id}`}
-                className="flex shrink-0 items-center gap-8 whitespace-nowrap font-heading text-lg font-semibold uppercase tracking-wide"
-              >
+              <li key={industry.id} className={itemClass}>
+                <Link
+                  href={localePath(locale, `/industries/${industry.slug}`)}
+                  className={linkClass}
+                >
+                  {industry.name}
+                </Link>
+                <span aria-hidden className="size-2 bg-flame" />
+              </li>
+            ))}
+          </ul>
+          <div aria-hidden="true" className="flex shrink-0 items-center">
+            {industries.map((industry) => (
+              <span key={`clone-${industry.id}`} className={itemClass}>
                 {industry.name}
                 <span aria-hidden className="size-2 bg-flame" />
               </span>
             ))}
           </div>
-        ))}
+        </div>
       </div>
     </div>
   );

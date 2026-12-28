@@ -91,7 +91,7 @@ export default async function ArticlePage({
 
       <Container className="py-12 sm:py-16">
         <div className="mx-auto max-w-3xl">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[11px] uppercase tracking-[0.12em] text-muted-foreground">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs tracking-[0.04em] text-muted-foreground">
             <span>{published}</span>
             <span aria-hidden>·</span>
             <span>

@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 import { useI18n } from "@/i18n/provider";
 
 const buttonClass =
-  "inline-flex h-9 items-center gap-1.5 rounded-lg border border-foreground/30 px-4 text-sm font-medium text-foreground/80 transition-colors hover:border-accent hover:text-accent";
+  "inline-flex h-9 items-center gap-1.5 rounded-lg border border-foreground/40 px-4 text-sm font-medium text-foreground/80 transition-colors hover:border-accent hover:text-accent";
 
 export function ShareButtons({ title }: { title: string }) {
   const { dict } = useI18n();

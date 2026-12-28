@@ -8,6 +8,7 @@ import { ApiRequestError, getPublic, getPublicList } from "@/lib/api";
 import type { Service } from "@/lib/types";
 import { Container } from "@/components/layout/container";
 import { InnerHero } from "@/components/site/inner-hero";
+import { EngagementCard } from "@/components/site/engagement-card";
 import { DetailSidebar } from "@/components/site/detail-sidebar";
 import { ProcessTimeline } from "@/components/site/process-timeline";
 import { CtaBand } from "@/components/site/cta-band";
@@ -119,11 +120,11 @@ export default async function ServicePage({
             ) : null}
 
             <div className="flex flex-wrap items-center gap-2">
-              <h2 className="font-heading text-2xl font-semibold">
+              <h2 className="font-heading text-2xl font-semibold sm:text-3xl">
                 {dict.services.detail.overviewTitle}
               </h2>
               {typeLabel ? (
-                <span className="border border-foreground/70 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em]">
+                <span className="border border-foreground/40 px-2 py-1 font-mono text-[11px] uppercase leading-none tracking-[0.04em]">
                   {typeLabel}
                 </span>
               ) : null}
@@ -140,7 +141,7 @@ export default async function ServicePage({
             )}
 
             <div className="mt-12">
-              <h2 className="font-heading text-2xl font-semibold">
+              <h2 className="font-heading text-2xl font-semibold sm:text-3xl">
                 {dict.services.detail.howWeRunTitle}
               </h2>
               <p className="mt-2 max-w-[62ch] text-base leading-7 text-muted-foreground">
@@ -167,7 +168,7 @@ export default async function ServicePage({
         {related.length > 0 ? (
           <section className="mt-16 border-t-2 border-foreground/90 pt-8">
             <div className="flex flex-wrap items-end justify-between gap-3">
-              <h2 className="font-heading text-2xl font-semibold">
+              <h2 className="font-heading text-2xl font-semibold sm:text-3xl">
                 {dict.services.detail.otherTitle}
               </h2>
               <Link
@@ -178,22 +179,18 @@ export default async function ServicePage({
                 <ArrowRight aria-hidden className="size-4" />
               </Link>
             </div>
-            <ul className="mt-5 grid gap-4 sm:grid-cols-3">
+            <ul className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {related.map((item) => (
-                <li key={item.id}>
-                  <Link
-                    href={localePath(locale, `/services/${item.slug}`)}
-                    className="group block h-full border-2 border-foreground/90 bg-card p-5 transition-colors hover:border-accent"
-                  >
-                    <span className="block font-heading text-lg font-semibold leading-6 transition-colors group-hover:text-accent">
-                      {item.title}
-                    </span>
-                    {item.shortDescription ? (
-                      <span className="mt-2 block text-sm leading-6 text-muted-foreground">
-                        {item.shortDescription}
-                      </span>
-                    ) : null}
-                  </Link>
+                <li key={item.id} className="min-w-0">
+                  <EngagementCard
+                    service={item}
+                    locale={locale}
+                    typeLabels={dict.home.modelTypes}
+                    laneLabels={dict.home.lanes}
+                    fallbackSummary={dict.services.detail.fallbackSummary}
+                    viewLabel={dict.common.viewDetail}
+                    compact
+                  />
                 </li>
               ))}
             </ul>

@@ -55,10 +55,10 @@ export function NotFoundView({
       <section>
         <Container className="grid gap-10 py-14 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
           <div>
-            <p className="nf-stamp font-mono text-xs uppercase tracking-[0.2em] text-accent">
+            <p className="nf-stamp w-fit font-mono text-xs uppercase tracking-[0.2em] text-accent">
               {copy.code}
             </p>
-            <h1 className="mt-3 text-balance font-heading text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl">
+            <h1 className="mt-3 text-balance font-heading text-3xl font-bold leading-[1.05] tracking-tight sm:text-4xl lg:text-[2.75rem]">
               {copy.title}
             </h1>
             <p className="mt-4 max-w-[58ch] text-lg leading-8 text-muted-foreground">
@@ -66,16 +66,16 @@ export function NotFoundView({
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-2">
-              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+              <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-muted-foreground">
                 {copy.pathLabel}
               </span>
-              <code className="max-w-full break-all border border-foreground/30 bg-card px-2.5 py-1 font-mono text-xs">
+              <code className="max-w-full break-all border border-foreground/40 bg-card px-2.5 py-1 font-mono text-xs">
                 {currentPath}
               </code>
             </div>
 
             <div className="mt-8">
-              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+              <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-muted-foreground">
                 {copy.quickTitle}
               </p>
               <ul className="mt-3 flex flex-wrap gap-2">
@@ -94,12 +94,12 @@ export function NotFoundView({
             </div>
           </div>
 
-          <div className="border-2 border-foreground bg-card shadow-[8px_8px_0_0_var(--flame)]">
+          <div className="border-2 border-foreground bg-card shadow-[6px_6px_0_0_var(--flame)]">
             <div className="flex items-center justify-between bg-navy px-4 py-3 text-white">
               <p className="font-heading text-base font-semibold">
                 {copy.code}
               </p>
-              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/60">
+              <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-white/70">
                 {copy.metaTitle}
               </span>
             </div>

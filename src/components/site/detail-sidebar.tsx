@@ -14,13 +14,13 @@ export function DetailSidebar({ locale }: { locale: Locale }) {
   return (
     <aside className="lg:sticky lg:top-24">
       <div className="border-2 border-foreground bg-navy p-6 text-white">
-        <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/60">
+        <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-white/70">
           {dict.common.contactTitle}
         </p>
         <h2 className="mt-2 font-heading text-xl font-semibold leading-snug">
           {dict.contact.title}
         </h2>
-        <p className="mt-2 text-sm leading-6 text-white/75">
+        <p className="mt-2 text-sm leading-6 text-white/85">
           {dict.services.detail.ctaLead}
         </p>
         <div className="mt-5 flex flex-col gap-2.5">
@@ -40,8 +40,8 @@ export function DetailSidebar({ locale }: { locale: Locale }) {
             <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
           </Button>
         </div>
-        <div className="mt-5 space-y-1 border-t border-white/15 pt-4 text-sm text-white/75">
-          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/50">
+        <div className="mt-5 space-y-1 border-t border-white/15 pt-4 text-sm text-white/85">
+          <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-white/70">
             {dict.common.call}
           </p>
           <a

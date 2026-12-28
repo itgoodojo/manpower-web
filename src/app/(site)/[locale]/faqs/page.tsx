@@ -62,13 +62,20 @@ export default async function FaqsPage({
           <SiteEmpty
             title={dict.common.unavailableTitle}
             description={dict.common.unavailableDescription}
+            action={
+              <Button asChild variant="outline" size="lg" className="px-4">
+                <Link href={localePath(locale, "/contact")}>
+                  {dict.common.contactUs}
+                </Link>
+              </Button>
+            }
           />
         ) : faqs.length === 0 ? (
           <SiteEmpty
             title={dict.faqs.emptyTitle}
             description={dict.faqs.emptyDescription}
             action={
-              <Button asChild variant="outline">
+              <Button asChild variant="outline" size="lg" className="px-4">
                 <Link href={localePath(locale, "/contact")}>
                   {dict.common.contactUs}
                 </Link>
@@ -78,7 +85,7 @@ export default async function FaqsPage({
         ) : (
           <div className="grid gap-8 lg:grid-cols-[0.75fr_1.25fr] lg:gap-12">
             <div className="lg:sticky lg:top-28 lg:self-start">
-              <h2 className="text-balance font-heading text-2xl font-semibold">
+              <h2 className="text-balance font-heading text-2xl font-semibold sm:text-3xl">
                 {dict.faqs.ctaTitle}
               </h2>
               <p className="mt-2 max-w-sm text-base leading-7 text-muted-foreground">

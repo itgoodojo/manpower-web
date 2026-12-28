@@ -70,7 +70,7 @@ export default async function ContactPage({
       <Container className="py-12 sm:py-16">
         <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
           <div>
-            <h2 className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
+            <h2 className="font-heading text-2xl font-semibold sm:text-3xl">
               {dict.contact.channelsTitle}
             </h2>
             <ul className="mt-5 space-y-5 text-sm">
@@ -100,14 +100,14 @@ export default async function ContactPage({
           </div>
 
           <div>
-            <h2 className="font-heading text-2xl font-semibold">
+            <h2 className="font-heading text-2xl font-semibold sm:text-3xl">
               {dict.contact.formTitle}
             </h2>
             <div className="mt-6">
               {formAvailable ? (
                 <LeadForm sourceUrl={sourceUrl} />
               ) : (
-                <div className="border-2 border-dashed border-foreground/30 bg-card p-6">
+                <div className="border-2 border-foreground/90 bg-card p-6">
                   <p className="text-sm leading-6 text-muted-foreground">
                     {dict.contact.form.errors.unavailable}
                   </p>

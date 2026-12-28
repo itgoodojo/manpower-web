@@ -132,7 +132,7 @@ export default async function IndustryPage({
         {related.length > 0 ? (
           <section className="mt-16 border-t-2 border-foreground/90 pt-8">
             <div className="flex flex-wrap items-end justify-between gap-3">
-              <h2 className="font-heading text-2xl font-semibold">
+              <h2 className="font-heading text-2xl font-semibold sm:text-3xl">
                 {dict.industries.detail.otherTitle}
               </h2>
               <Link
@@ -143,7 +143,7 @@ export default async function IndustryPage({
                 <ArrowRight aria-hidden className="size-4" />
               </Link>
             </div>
-            <ul className="mt-5 grid gap-4 sm:grid-cols-3">
+            <ul className="mt-5 grid gap-5 sm:grid-cols-3">
               {related.map((item) => (
                 <li key={item.id}>
                   <Link

@@ -58,11 +58,8 @@
     "heroCtaPrimary": "Hubungi tim kami",
     "heroCtaSecondary": "Lihat layanan",
     "boardTitle": "Cara kami terlibat",
-    "boardEngagement": "Layanan",
-    "boardType": "Tipe",
     "boardFlowLabel": "Alur kerja",
     "boardSteps": ["Lingkup", "Tim", "Jalankan", "Lapor"],
-    "bpoChips": ["Alur kerja", "Kepemilikan", "Tinjauan"],
     "models": [
       {
         "title": "Project / Seasonal Manpower Outsourcing",
@@ -93,7 +90,12 @@
       "compliance": "Kepatuhan",
       "process": "Proses"
     },
-    "bpoLane": "Lingkup · Tim · Tinjau",
+    "lanes": {
+      "project": "Lingkup · Penempatan · Supervisi",
+      "permanent": "Cari · Saring · Tempatkan",
+      "compliance": "Kontrak · Payroll · Kepatuhan",
+      "process": "Lingkup · Tim · Tinjau"
+    },
     "processTitle": "Cara kami menjalankan pekerjaan",
     "processLead": "Empat langkah yang sama berlaku untuk tim yang ditempatkan maupun proses yang dijalankan.",
     "steps": [
@@ -116,6 +118,9 @@
     ],
     "sectorsTitle": "Sektor, peran, dan proses",
     "sectorsLead": "Di mana tim kami bekerja, dan proses apa yang kami jalankan.",
+    "sectorsLabel": "Sektor yang kami layani",
+    "rolesProcessesTitle": "Peran dan proses",
+    "rolesProcessesLead": "Peran yang kami tempatkan dan proses yang kami jalankan.",
     "rolesLabel": "Peran yang kami tempatkan",
     "roles": [
       "Operator produksi",

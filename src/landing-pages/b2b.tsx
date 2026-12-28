@@ -8,6 +8,7 @@ import { BRAND_LOGO } from "@/components/layout/brand-logo";
 import { Container } from "@/components/layout/container";
 import { Button } from "@/components/ui/button";
 import { LeadForm } from "@/components/site/lead-form";
+import { OperationsBoard } from "@/components/site/operations-board";
 import { ProcessTimeline } from "@/components/site/process-timeline";
 import { getPublicList } from "@/lib/api";
 import { LEAD_TYPE_CODE } from "@/lib/manpower-services";
@@ -48,6 +49,7 @@ export default async function B2bLanding({ page }: { page: LandingPage }) {
               alt="Sigma Manpower"
               width={1100}
               height={404}
+              loading="eager"
               className="h-9 w-auto sm:h-10"
             />
           </Link>
@@ -67,58 +69,33 @@ export default async function B2bLanding({ page }: { page: LandingPage }) {
 
       <main className="flex-1">
         <section className="border-b-2 border-foreground/90">
-          <Container className="grid gap-10 py-14 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
+          <Container className="grid gap-10 py-12 sm:py-16 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,0.88fr)] lg:items-center lg:gap-14 lg:py-20">
             <div>
-              <h1 className="text-balance font-heading text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl">
+              <h1 className="max-w-[20ch] text-balance font-heading text-[2.5rem] font-bold leading-[1.05] tracking-tight sm:text-5xl lg:text-[3.25rem]">
                 {page.title}
               </h1>
-              <p className="mt-5 max-w-[58ch] text-lg leading-8 text-muted-foreground">
+              <p className="mt-6 max-w-[58ch] text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
                 {page.seoDescription ??
                   "Project and seasonal teams, RPO, employer of record, and BPO for companies that need the work to keep moving."}
               </p>
-              <div className="mt-8 flex flex-wrap gap-3">
+              <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2">
                 <Button asChild size="cta">
                   <Link href="#enquiry">
                     <Mail className="size-4" />
                     {dict.home.heroCtaPrimary}
                   </Link>
                 </Button>
-                <Button asChild variant="outline" size="cta">
-                  <Link href="#models">
-                    {dict.home.heroCtaSecondary}
-                    <ArrowRight className="size-4" />
-                  </Link>
-                </Button>
+                <Link
+                  href="#models"
+                  className="inline-flex h-11 items-center gap-1.5 rounded-lg px-1 text-sm font-semibold text-foreground transition-colors hover:text-accent"
+                >
+                  {dict.home.heroCtaSecondary}
+                  <ArrowRight aria-hidden className="size-4" />
+                </Link>
               </div>
             </div>
 
-            <div className="border-2 border-foreground bg-card shadow-[8px_8px_0_0_var(--flame)]">
-              <div className="bg-navy px-4 py-3 text-white">
-                <p className="font-heading text-base font-semibold">
-                  {dict.home.boardTitle}
-                </p>
-              </div>
-              <ul>
-                {dict.home.models.map((model) => (
-                  <li
-                    key={model.title}
-                    className="grid grid-cols-[1fr_auto] items-center gap-3 border-b border-border px-4 py-3.5 last:border-b-0"
-                  >
-                    <span className="text-sm font-semibold leading-5">
-                      {model.title}
-                    </span>
-                    <span className="border border-foreground/70 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em]">
-                      {model.tag}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-              <div className="border-t-2 border-foreground bg-flame-soft px-4 py-3">
-                <p className="font-mono text-[11px] uppercase tracking-[0.12em]">
-                  {dict.home.boardSteps.join(" → ")}
-                </p>
-              </div>
-            </div>
+            <OperationsBoard dict={dict} locale="en" />
           </Container>
         </section>
 
@@ -144,11 +121,11 @@ export default async function B2bLanding({ page }: { page: LandingPage }) {
                     <h3 className="font-heading text-xl font-semibold leading-7">
                       {model.title}
                     </h3>
-                    <span className="shrink-0 border border-foreground/70 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em]">
+                    <span className="shrink-0 border border-foreground/40 px-2 py-1 font-mono text-[11px] uppercase leading-none tracking-[0.04em]">
                       {model.tag}
                     </span>
                   </div>
-                  <p className="mt-3 text-sm leading-6 text-muted-foreground">
+                  <p className="mt-2 text-[15px] leading-6 text-muted-foreground">
                     {model.summary}
                   </p>
                 </li>
@@ -157,7 +134,7 @@ export default async function B2bLanding({ page }: { page: LandingPage }) {
           </Container>
         </section>
 
-        <section className="border-b-2 border-foreground/90 bg-card py-14 sm:py-20">
+        <section className="border-b-2 border-foreground/90 py-14 sm:py-20">
           <Container>
             <h2 className="text-balance font-heading text-3xl font-bold tracking-tight sm:text-4xl">
               {dict.home.processTitle}
@@ -225,12 +202,15 @@ export default async function B2bLanding({ page }: { page: LandingPage }) {
             {dict.footer.rights}
           </p>
           <div className="flex items-center gap-4">
-            <Link href="/en" className="transition-colors hover:text-white">
+            <Link
+              href="/en"
+              className="rounded-sm transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-navy"
+            >
               Main site
             </Link>
             <Link
               href="/en/privacy-policy"
-              className="transition-colors hover:text-white"
+              className="rounded-sm transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-navy"
             >
               {dict.footer.privacy}
             </Link>

@@ -67,41 +67,41 @@ export default async function HomePage({
   ]);
 
   const linkedSlugs = new Set(services.map((service) => service.slug));
+  const hasSectors = industries.length > 0;
 
   return (
     <>
       <section className="border-b-2 border-foreground/90">
-        <Container className="grid gap-10 py-12 sm:py-16 lg:grid-cols-[minmax(0,55fr)_minmax(0,45fr)] lg:gap-14 lg:py-24">
-          <div className="flex flex-col justify-center">
-            <h1 className="text-balance font-heading text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl lg:text-[3.5rem]">
+        <Container className="grid gap-10 py-12 sm:py-16 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,0.88fr)] lg:items-center lg:gap-14 lg:py-20">
+          <div>
+            <h1 className="max-w-[20ch] text-balance font-heading text-[2.5rem] font-bold leading-[1.05] tracking-tight sm:text-5xl lg:text-[3.25rem]">
               {dict.home.heroTitle}
             </h1>
-            <p className="mt-6 max-w-[60ch] text-lg leading-8 text-muted-foreground">
+            <p className="mt-6 max-w-[58ch] text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
               {dict.home.heroLead}
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2">
               <Button asChild size="cta">
                 <Link href={localePath(locale, "/contact")}>
                   <Mail className="size-4" />
                   {dict.home.heroCtaPrimary}
                 </Link>
               </Button>
-              <Button asChild size="cta" variant="outline">
-                <Link href={localePath(locale, "/services")}>
-                  {dict.home.heroCtaSecondary}
-                  <ArrowRight className="size-4" />
-                </Link>
-              </Button>
+              <Link
+                href={localePath(locale, "/services")}
+                className="inline-flex h-11 items-center gap-1.5 rounded-lg px-1 text-sm font-semibold text-foreground transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              >
+                {dict.home.heroCtaSecondary}
+                <ArrowRight aria-hidden className="size-4" />
+              </Link>
             </div>
           </div>
 
-          <div className="self-center">
-            <OperationsBoard
-              dict={dict}
-              locale={locale}
-              linkedSlugs={linkedSlugs}
-            />
-          </div>
+          <OperationsBoard
+            dict={dict}
+            locale={locale}
+            linkedSlugs={linkedSlugs}
+          />
         </Container>
       </section>
 
@@ -119,7 +119,7 @@ export default async function HomePage({
                   service={service}
                   locale={locale}
                   typeLabels={dict.home.modelTypes}
-                  bpoLane={dict.home.bpoLane}
+                  laneLabels={dict.home.lanes}
                   fallbackSummary={dict.services.detail.fallbackSummary}
                   viewLabel={dict.common.viewDetail}
                 />
@@ -130,13 +130,20 @@ export default async function HomePage({
               <SiteEmpty
                 title={dict.services.emptyTitle}
                 description={dict.services.emptyDescription}
+                action={
+                  <Button asChild variant="outline" size="lg" className="px-4">
+                    <Link href={localePath(locale, "/contact")}>
+                      {dict.common.contactUs}
+                    </Link>
+                  </Button>
+                }
               />
             </div>
           )}
         </Container>
       </section>
 
-      <section className="border-b-2 border-foreground/90 bg-card py-14 sm:py-20">
+      <section className="border-b-2 border-foreground/90 py-14 sm:py-20">
         <Container>
           <SectionHeading
             title={dict.home.processTitle}
@@ -148,21 +155,33 @@ export default async function HomePage({
         </Container>
       </section>
 
-      <section className="border-b-2 border-foreground/90 py-14 sm:py-20">
-        {industries.length > 0 ? (
-          <SectorMarquee industries={industries} />
+      <section
+        className={
+          hasSectors
+            ? "border-b-2 border-foreground/90 pb-14 sm:pb-20"
+            : "border-b-2 border-foreground/90 py-14 sm:py-20"
+        }
+      >
+        {hasSectors ? (
+          <SectorMarquee industries={industries} locale={locale} />
         ) : null}
-        <Container className={industries.length > 0 ? "pt-10" : undefined}>
+        <Container className={hasSectors ? "pt-12 sm:pt-16" : undefined}>
           <SectionHeading
-            title={dict.home.sectorsTitle}
-            lead={dict.home.sectorsLead}
+            title={
+              hasSectors
+                ? dict.home.sectorsTitle
+                : dict.home.rolesProcessesTitle
+            }
+            lead={
+              hasSectors ? dict.home.sectorsLead : dict.home.rolesProcessesLead
+            }
           />
-          <TagGroups dict={dict} />
+          <TagGroups dict={dict} locale={locale} industries={industries} />
         </Container>
       </section>
 
       {clients.length > 0 ? (
-        <section className="border-b-2 border-foreground/90 bg-card py-14 sm:py-20">
+        <section className="border-b-2 border-foreground/90 py-14 sm:py-20">
           <Container>
             <SectionHeading title={dict.home.clientsTitle} />
             <ul className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
@@ -176,7 +195,6 @@ export default async function HomePage({
                     alt={client.name}
                     width={180}
                     height={72}
-                    loading="eager"
                     className="max-h-14 w-auto object-contain"
                   />
                 </li>
@@ -205,7 +223,7 @@ export default async function HomePage({
       ) : null}
 
       {faqs.length > 0 ? (
-        <section className="border-b-2 border-foreground/90 bg-card py-14 sm:py-20">
+        <section className="border-b-2 border-foreground/90 py-14 sm:py-20">
           <Container className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
             <div className="lg:sticky lg:top-28 lg:self-start">
               <SectionHeading

@@ -63,13 +63,20 @@ export default async function IndustriesPage({
           <SiteEmpty
             title={dict.common.unavailableTitle}
             description={dict.common.unavailableDescription}
+            action={
+              <Button asChild variant="outline" size="lg" className="px-4">
+                <Link href={localePath(locale, "/contact")}>
+                  {dict.common.contactUs}
+                </Link>
+              </Button>
+            }
           />
         ) : industries.length === 0 ? (
           <SiteEmpty
             title={dict.industries.emptyTitle}
             description={dict.industries.emptyDescription}
             action={
-              <Button asChild variant="outline">
+              <Button asChild variant="outline" size="lg" className="px-4">
                 <Link href={localePath(locale, "/contact")}>
                   {dict.common.contactUs}
                 </Link>

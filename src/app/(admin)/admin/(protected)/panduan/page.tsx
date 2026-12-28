@@ -157,7 +157,7 @@ export default function AdminGuidePage() {
         ))}
       </nav>
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-8">
+      <div className="panduan-grid mt-6 grid gap-6 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-8">
         {/* Desktop TOC */}
         <aside className="no-print hidden lg:block">
           <div className="sticky top-24">

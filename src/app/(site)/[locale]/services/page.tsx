@@ -59,17 +59,25 @@ export default async function ServicesPage({
       />
 
       <Container className="py-12 sm:py-16">
+        <h2 className="sr-only">{dict.services.title}</h2>
         {unavailable ? (
           <SiteEmpty
             title={dict.common.unavailableTitle}
             description={dict.common.unavailableDescription}
+            action={
+              <Button asChild variant="outline" size="lg" className="px-4">
+                <Link href={localePath(locale, "/contact")}>
+                  {dict.common.contactUs}
+                </Link>
+              </Button>
+            }
           />
         ) : services.length === 0 ? (
           <SiteEmpty
             title={dict.services.emptyTitle}
             description={dict.services.emptyDescription}
             action={
-              <Button asChild variant="outline">
+              <Button asChild variant="outline" size="lg" className="px-4">
                 <Link href={localePath(locale, "/contact")}>
                   {dict.common.contactUs}
                 </Link>
@@ -84,7 +92,7 @@ export default async function ServicesPage({
                 service={service}
                 locale={locale}
                 typeLabels={dict.home.modelTypes}
-                bpoLane={dict.home.bpoLane}
+                laneLabels={dict.home.lanes}
                 fallbackSummary={dict.services.detail.fallbackSummary}
                 viewLabel={dict.common.viewDetail}
               />

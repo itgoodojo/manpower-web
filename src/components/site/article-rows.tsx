@@ -39,7 +39,7 @@ export function ArticleRows({
                     {localized.excerpt}
                   </span>
                 ) : null}
-                <span className="mt-2 block font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
+                <span className="mt-2 block font-mono text-[11px] tracking-[0.04em] text-muted-foreground">
                   {formatMessage(dict.articles.readingTime, { minutes })}
                 </span>
               </span>

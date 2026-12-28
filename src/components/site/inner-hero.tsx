@@ -25,7 +25,7 @@ export function InnerHero({
       />
       <Container className="relative py-10 sm:py-14">
         <Breadcrumb locale={locale} items={crumbs} />
-        <h1 className="mt-5 max-w-4xl text-balance font-heading text-3xl font-bold leading-[1.08] tracking-tight sm:text-4xl lg:text-5xl">
+        <h1 className="mt-5 max-w-4xl text-balance font-heading text-3xl font-bold leading-[1.08] tracking-tight sm:text-4xl lg:text-[2.75rem]">
           {title}
         </h1>
         {lead ? (
