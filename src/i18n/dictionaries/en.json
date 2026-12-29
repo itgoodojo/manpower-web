@@ -33,6 +33,8 @@
     "pagination": "Pagination",
     "previous": "Previous",
     "next": "Next",
+    "pauseAutoplay": "Pause step auto-play",
+    "playAutoplay": "Resume step auto-play",
     "pageOf": "Page {page} of {total}",
     "copyLink": "Copy link",
     "copied": "Copied",

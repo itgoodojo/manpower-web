@@ -33,6 +33,8 @@
     "pagination": "Navigasi halaman",
     "previous": "Sebelumnya",
     "next": "Berikutnya",
+    "pauseAutoplay": "Jeda perpindahan otomatis",
+    "playAutoplay": "Lanjutkan perpindahan otomatis",
     "pageOf": "Halaman {page} dari {total}",
     "copyLink": "Salin tautan",
     "copied": "Tersalin",

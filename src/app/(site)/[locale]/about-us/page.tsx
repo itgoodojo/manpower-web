@@ -6,6 +6,7 @@ import type { TeamMember } from "@/lib/types";
 import { Container } from "@/components/layout/container";
 import { InnerHero } from "@/components/site/inner-hero";
 import { CtaBand } from "@/components/site/cta-band";
+import { ProcessTimeline } from "@/components/site/process-timeline";
 import { getDictionary } from "@/i18n";
 import { isLocale, localePath } from "@/i18n/config";
 import { buildLocalizedMetadata } from "@/lib/seo";
@@ -55,31 +56,30 @@ export default async function AboutPage({
       />
 
       <Container className="py-12 sm:py-16">
-        <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
-          <div className="space-y-5 text-[1.0625rem] leading-8 text-foreground/85">
-            {dict.about.body.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-          </div>
-
-          <div>
-            <h2 className="font-heading text-2xl font-semibold sm:text-3xl">
-              {dict.about.principlesTitle}
-            </h2>
-            <ul className="mt-5 grid gap-px border-2 border-foreground/90 bg-foreground/25">
-              {dict.about.principles.map((principle) => (
-                <li key={principle.title} className="bg-card p-5">
-                  <h3 className="font-heading text-lg font-semibold leading-6">
-                    {principle.title}
-                  </h3>
-                  <p className="mt-1.5 text-sm leading-6 text-muted-foreground">
-                    {principle.body}
-                  </p>
-                </li>
-              ))}
-            </ul>
-          </div>
+        <div className="max-w-[72ch] space-y-5 text-[1.0625rem] leading-8 text-foreground/85">
+          {dict.about.body.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
         </div>
+
+        <section className="mt-12 border-t-2 border-foreground/90 pt-8 sm:mt-14">
+          <h2 className="font-heading text-2xl font-semibold sm:text-3xl">
+            {dict.about.principlesTitle}
+          </h2>
+          <div className="mt-6">
+            <ProcessTimeline
+              steps={dict.about.principles}
+              visuals={[1, 5, 3, 4]}
+              labels={{
+                tablist: dict.about.principlesTitle,
+                previous: dict.common.previous,
+                next: dict.common.next,
+                pause: dict.common.pauseAutoplay,
+                play: dict.common.playAutoplay,
+              }}
+            />
+          </div>
+        </section>
 
         {team.length > 0 ? (
           <section className="mt-14 border-t-2 border-foreground/90 pt-8">

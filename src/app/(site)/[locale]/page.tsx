@@ -150,7 +150,16 @@ export default async function HomePage({
             lead={dict.home.processLead}
           />
           <div className="mt-8">
-            <ProcessTimeline steps={dict.home.steps} />
+            <ProcessTimeline
+              steps={dict.home.steps}
+              labels={{
+                tablist: dict.home.processTitle,
+                previous: dict.common.previous,
+                next: dict.common.next,
+                pause: dict.common.pauseAutoplay,
+                play: dict.common.playAutoplay,
+              }}
+            />
           </div>
         </Container>
       </section>

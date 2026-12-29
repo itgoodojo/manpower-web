@@ -148,7 +148,16 @@ export default async function ServicePage({
                 {dict.home.processLead}
               </p>
               <div className="mt-6">
-                <ProcessTimeline steps={dict.home.steps} />
+                <ProcessTimeline
+                  steps={dict.home.steps}
+                  labels={{
+                    tablist: dict.services.detail.howWeRunTitle,
+                    previous: dict.common.previous,
+                    next: dict.common.next,
+                    pause: dict.common.pauseAutoplay,
+                    play: dict.common.playAutoplay,
+                  }}
+                />
               </div>
             </div>
 
