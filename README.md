@@ -304,6 +304,8 @@ docs/                             rencana, kontrak API, brand colors, deploy env
 dikirim sebagai **build args** (default Dockerfile: `https://api.sigma-talenta.com` dan
 `https://manpower.sigma-talenta.com`). Dokploy: domain `manpower.sigma-talenta.com` (FE) dan
 pastikan origin ini ada di `CORS_ORIGINS` API; `NEXT_PUBLIC_API_URL` mengarah ke API produksi.
+Catatan lengkap (prasyarat data/seeder, setting Dokploy, smoke test pasca-deploy, operasional,
+rollback): `docs/DEPLOY-MANPOWER.md`.
 
 Catatan operasional:
 
